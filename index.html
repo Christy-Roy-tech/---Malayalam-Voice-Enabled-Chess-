@@ -319,23 +319,27 @@
             <button class="modal-close" id="close-guide">✕</button>
             <div class="modal-title">📖 Voice Guide</div>
 
-            <div class="modal-section">3-Step Move System / ഘട്ടം ഘട്ടമായുള്ള നീക്കം</div>
+            <div class="modal-section">Quick Moves / വേഗത്തിലുള്ള നീക്കങ്ങൾ</div>
             <ul class="command-list">
                 <li>
-                    <span class="command-ml">1. കരു: "കുതിര", "കാലാൾ", "ആന", "തേര്", "മന്ത്രി", "രാജാവ്"</span>
-                    <span class="command-en">Step 1: Say the Piece (e.g. "Knight", "Pawn")</span>
+                    <span class="command-ml">1. കളങ്ങൾ: "e2 e4" അല്ലെങ്കിൽ "ഇ രണ്ട് ഇ നാല്"</span>
+                    <span class="command-en">From ➔ To square (executes immediately!)</span>
                 </li>
                 <li>
-                    <span class="command-ml">2. ഏത് കളത്തിൽ നിന്ന്: "ജി വൺ", "ഇ രണ്ട്" (From-square)</span>
-                    <span class="command-en">Step 2: Say the From-Square (e.g. "g1", "e2")</span>
+                    <span class="command-ml">2. കരു + കളം: "കുതിര f3" അല്ലെങ്കിൽ "Knight f3"</span>
+                    <span class="command-en">Piece ➔ Target square (e.g. "ആന സി ഫോർ", "Bishop c4")</span>
                 </li>
                 <li>
-                    <span class="command-ml">3. എവിടേക്ക്: "എഫ് ത്രീ", "ഇ നാല്" (To-square)</span>
-                    <span class="command-en">Step 3: Say the Destination Square (e.g. "f3", "e4")</span>
+                    <span class="command-ml">3. കാലാൾ നീക്കം: "e4" അല്ലെങ്കിൽ "ഇ നാല്"</span>
+                    <span class="command-en">Direct pawn move to target square</span>
                 </li>
                 <li>
-                    <span class="command-ml">4. സ്ഥിരീകരിക്കാൻ: "ശരി" / "OK" | റദ്ദാക്കാൻ: "വേണ്ട"</span>
-                    <span class="command-en">Step 4: Say "ശരി" (OK / Proceed) to move fast, or "വേണ്ട" (Cancel)</span>
+                    <span class="command-ml">4. ഘട്ടം ഘട്ടം: "കുതിര" ➔ "g1" ➔ "f3"</span>
+                    <span class="command-en">Step-by-step: Piece ➔ From square ➔ To square</span>
+                </li>
+                <li>
+                    <span class="command-ml">5. ഭാഷ മാറ്റാൻ: "മലയാളം" / "English"</span>
+                    <span class="command-en">Switch recognizer language anytime by voice</span>
                 </li>
             </ul>
 
@@ -456,6 +460,20 @@
                 </button>
             </div>
 
+            <div class="modal-section">Move Speed / നീക്ക വേഗം</div>
+            <div class="difficulty-selector" id="confirm-selector">
+                <button class="diff-option selected" data-confirm="fast">
+                    <span class="diff-icon">⚡</span>
+                    <span class="diff-label">Instant</span>
+                    <span class="diff-label-ml">വേഗത്തിലുള്ള നീക്കം</span>
+                </button>
+                <button class="diff-option" data-confirm="always">
+                    <span class="diff-icon">🛡️</span>
+                    <span class="diff-label">Confirm</span>
+                    <span class="diff-label-ml">ചോദിച്ച ശേഷം</span>
+                </button>
+            </div>
+
             <div class="modal-section">Custom Intro Voice / ആമുഖ സന്ദേശം</div>
             <div class="intro-input-group">
                 <textarea id="intro-text-input" class="intro-textarea" placeholder="Enter custom Malayalam intro speech..."></textarea>
@@ -463,6 +481,9 @@
                     <button class="intro-action-btn" id="btn-test-intro">🔊 Test Intro</button>
                     <button class="intro-action-btn" id="btn-save-intro">💾 Save Intro</button>
                     <button class="intro-action-btn" id="btn-reset-intro">🔄 Default</button>
+                </div>
+                <div class="intro-btn-row">
+                    <button class="intro-action-btn" id="btn-reset-learning">🧠 Reset Learned Voice</button>
                 </div>
             </div>
         </div>

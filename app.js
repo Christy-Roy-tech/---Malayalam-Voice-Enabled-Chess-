@@ -26,30 +26,30 @@ const RANKS = ['1', '2', '3', '4', '5', '6', '7', '8'];
 // Malayalam piece name mappings (various spoken forms & grammatical declensions)
 const ML_PIECE_MAP = {
     // King
-    'രാജാവ്': 'k', 'രാജാവിനെ': 'k', 'രാജാവ': 'k', 'കിങ്': 'k', 'കിംഗ്': 'k', 'കിങ്ങിനെ': 'k', 'king': 'k',
+    'രാജാവ്': 'k', 'രാജാവിനെ': 'k', 'രാജാവ': 'k', 'രാജാവു': 'k', 'കിങ്': 'k', 'കിംഗ്': 'k', 'കിങ്ങ്': 'k', 'കിങ്ങിനെ': 'k', 'king': 'k',
     // Queen
-    'മന്ത്രി': 'q', 'മന്ത്രിയെ': 'q', 'റാണി': 'q', 'റാണിയെ': 'q', 'ക്വീൻ': 'q', 'ക്വീനിനെ': 'q', 'queen': 'q', 'rani': 'q',
+    'മന്ത്രി': 'q', 'മന്ത്രിയെ': 'q', 'റാണി': 'q', 'റാണിയെ': 'q', 'ക്വീൻ': 'q', 'ക്വീനിനെ': 'q', 'ക്വിൻ': 'q', 'queen': 'q', 'rani': 'q',
     // Rook
-    'തേര്': 'r', 'തേര': 'r', 'തേരനെ': 'r', 'തേർ': 'r', 'കോട്ട': 'r', 'കോട്ടയെ': 'r', 'റൂക്ക്': 'r', 'റൂക്കിനെ': 'r', 'rook': 'r',
+    'തേര്': 'r', 'തേര': 'r', 'തേരനെ': 'r', 'തേരിനെ': 'r', 'തേർ': 'r', 'കോട്ട': 'r', 'കോട്ടയെ': 'r', 'റൂക്ക്': 'r', 'റൂക്': 'r', 'റൂക്കിനെ': 'r', 'രഥം': 'r', 'രഥത്തെ': 'r', 'rook': 'r',
     // Bishop
-    'ആന': 'b', 'ആനയെ': 'b', 'ബിഷപ്പ്': 'b', 'ബിഷപ്': 'b', 'ബിഷപ്പിനെ': 'b', 'bishop': 'b',
+    'ആന': 'b', 'ആനയെ': 'b', 'ബിഷപ്പ്': 'b', 'ബിഷപ്': 'b', 'ബിഷപ്പിനെ': 'b', 'ബിഷപിനെ': 'b', 'bishop': 'b',
     // Knight
-    'കുതിര': 'n', 'കുതിരയെ': 'n', 'നൈറ്റ്': 'n', 'നൈറ്റിനെ': 'n', 'knight': 'n', 'horse': 'n',
+    'കുതിര': 'n', 'കുതിരയെ': 'n', 'കുതിരൻ': 'n', 'നൈറ്റ്': 'n', 'നൈറ്റിനെ': 'n', 'നൈറ്റ': 'n', 'ഹോഴ്സ്': 'n', 'knight': 'n', 'horse': 'n',
     // Pawn
-    'കാലാൾ': 'p', 'കാലാള്': 'p', 'കാലാളെ': 'p', 'കാലാളിനെ': 'p', 'പടയാളി': 'p', 'പടയാളിയെ': 'p', 'പോൺ': 'p', 'പോണിനെ': 'p', 'pawn': 'p'
+    'കാലാൾ': 'p', 'കാലാള്': 'p', 'കാലാളെ': 'p', 'കാലാളിനെ': 'p', 'കാലാളിന്': 'p', 'പടയാളി': 'p', 'പടയാളിയെ': 'p', 'പോൺ': 'p', 'പോണിനെ': 'p', 'പോണ്': 'p', 'ഭടൻ': 'p', 'ഭടനെ': 'p', 'pawn': 'p'
 };
 
 // Malayalam file (column) mappings (comprehensive phonetic coverage for A, B, C, D, E, F, G, H)
 const ML_FILE_MAP = {
     // File A (all spoken variations in Malayalam & English)
     'എ': 'a', 'ഏ': 'a', 'ആ': 'a', 'a': 'a', 'A': 'a',
-    'എയ്': 'a', 'എയി': 'a', 'ഏയ്': 'a', 'ആഹ്': 'a', 'aye': 'a', 'ay': 'a', 'eh': 'a',
+    'എയ്': 'a', 'എയി': 'a', 'ഏയ്': 'a', 'ആഹ്': 'a', 'യേ': 'a', 'aye': 'a', 'ay': 'a', 'eh': 'a',
 
     // File B
-    'ബി': 'b', 'ബീ': 'b', 'b': 'b', 'B': 'b', 'bee': 'b', 'be': 'b', 'ബ': 'b',
+    'ബി': 'b', 'ബീ': 'b', 'ബെ': 'b', 'b': 'b', 'B': 'b', 'bee': 'b', 'be': 'b', 'ബ': 'b',
 
     // File C
-    'സി': 'c', 'സീ': 'c', 'c': 'c', 'C': 'c', 'see': 'c', 'sea': 'c',
+    'സി': 'c', 'സീ': 'c', 'സെ': 'c', 'c': 'c', 'C': 'c', 'see': 'c', 'sea': 'c',
 
     // File D
     'ഡി': 'd', 'ഡീ': 'd', 'd': 'd', 'D': 'd', 'dee': 'd', 'ദി': 'd', 'ദീ': 'd', 'ഡ': 'd',
@@ -60,44 +60,45 @@ const ML_FILE_MAP = {
     'ee': 'e', 'ea': 'e', 'ii': 'e',
 
     // File F
-    'എഫ്': 'f', 'എഫ': 'f', 'f': 'f', 'F': 'f', 'ef': 'f', 'eff': 'f',
+    'എഫ്': 'f', 'എഫ': 'f', 'എഫ്ഫ്': 'f', 'f': 'f', 'F': 'f', 'ef': 'f', 'eff': 'f',
 
     // File G
     'ജി': 'g', 'ജീ': 'g', 'g': 'g', 'G': 'g', 'jee': 'g',
 
     // File H (all spoken variations in Malayalam & English)
     'എച്ച്': 'h', 'എച്ച': 'h', 'എയ്ച്ച്': 'h', 'എയിച്ച്': 'h', 'ഏച്ച്': 'h', 'ഏച്ച': 'h',
-    'ഹെച്ച്': 'h', 'ഹെച്ച': 'h', 'ഹാ': 'h', 'ഹ': 'h', 'ഹ്': 'h', 'h': 'h', 'H': 'h',
-    'aitch': 'h', 'ach': 'h', 'he': 'h'
+    'ഹെച്ച്': 'h', 'ഹെച്ച': 'h', 'അച്ച്': 'h', 'അച്ച': 'h', 'എജ്': 'h',
+    'ഹാ': 'h', 'ഹ': 'h', 'ഹ്': 'h', 'h': 'h', 'H': 'h',
+    'aitch': 'h', 'ach': 'h', 'he': 'h', 'each': 'h', 'age': 'h'
 };
 
 // Malayalam rank (row) number mappings (spoken numerals & words)
 const ML_RANK_MAP = {
     // Rank 1 (all spoken forms in Malayalam & English)
-    'ഒന്ന്': '1', 'ഒന്നു': '1', 'ഒന്ന': '1', 'ഒൻ': '1', 'ഒന്': '1', 'ഒന്ന്‍': '1', 'ഒന്ൻ': '1',
-    'വൺ': '1', 'വണ്': '1', 'വന്': '1', 'വാൻ': '1', '1': '1', 'one': '1', 'on': '1', 'won': '1',
+    'ഒന്ന്': '1', 'ഒന്നു': '1', 'ഒന്ന': '1', 'ഒന്നേ': '1', 'ഒൻ': '1', 'ഒന്': '1', 'ഒന്ന്‍': '1', 'ഒന്ൻ': '1',
+    'വൺ': '1', 'വണ്': '1', 'വന്': '1', 'വാൻ': '1', 'വണ്‍': '1', '1': '1', 'one': '1', 'on': '1', 'won': '1',
     '൧': '1', 'first': '1', 'ഫസ്റ്റ്': '1', 'ഫസ്റ്റ': '1', '1st': '1',
 
     // Rank 2
-    'രണ്ട്': '2', 'രണ്ടു': '2', 'രണ്ട': '2', 'ടു': '2', '2': '2', 'two': '2', '൨': '2', 'second': '2', '2nd': '2',
+    'രണ്ട്': '2', 'രണ്ടു': '2', 'രണ്ട': '2', 'രണ്ടേ': '2', 'ടു': '2', 'ടൂ': '2', 'റ്റു': '2', 'ട്ടു': '2', '2': '2', 'two': '2', '൨': '2', 'second': '2', '2nd': '2',
 
     // Rank 3
-    'മൂന്ന്': '3', 'മൂന്നു': '3', 'മൂന്ന': '3', 'ത്രീ': '3', '3': '3', 'three': '3', '൩': '3', 'third': '3', '3rd': '3',
+    'മൂന്ന്': '3', 'മൂന്നു': '3', 'മൂന്ന': '3', 'മൂന്നേ': '3', 'ത്രീ': '3', 'ത്രി': '3', 'തീ': '3', '3': '3', 'three': '3', 'tree': '3', 'free': '3', '൩': '3', 'third': '3', '3rd': '3',
 
     // Rank 4
-    'നാല്': '4', 'നാലു': '4', 'നാല': '4', 'ഫോർ': '4', 'ഫോറ്': '4', 'ഫോറ': '4', 'ഫോറില്': '4', 'ഫോറിൽ': '4', '4': '4', 'four': '4', '൪': '4', 'fourth': '4', '4th': '4',
+    'നാല്': '4', 'നാലു': '4', 'നാല': '4', 'നാലേ': '4', 'ഫോർ': '4', 'ഫോറ്': '4', 'ഫോറ': '4', 'ഫോറില്': '4', 'ഫോറിൽ': '4', 'ഫോ': '4', '4': '4', 'four': '4', '൪': '4', 'fourth': '4', '4th': '4',
 
     // Rank 5
-    'അഞ്ച്': '5', 'അഞ്ചു': '5', 'അഞ്ച': '5', 'ഫൈവ്': '5', '5': '5', 'five': '5', '൫': '5', 'fifth': '5', '5th': '5',
+    'അഞ്ച്': '5', 'അഞ്ചു': '5', 'അഞ്ച': '5', 'അഞ്ചേ': '5', 'ഫൈവ്': '5', 'ഫൈ': '5', '5': '5', 'five': '5', 'fine': '5', '൫': '5', 'fifth': '5', '5th': '5',
 
     // Rank 6
-    'ആറ്': '6', 'ആറു': '6', 'ആറ': '6', 'സിക്സ്': '6', '6': '6', 'six': '6', '൬': '6', 'sixth': '6', '6th': '6',
+    'ആറ്': '6', 'ആറു': '6', 'ആറ': '6', 'ആറേ': '6', 'സിക്സ്': '6', 'സിക്‌സ്': '6', 'സിക്സ': '6', 'സെക്സ്': '6', '6': '6', 'six': '6', 'sex': '6', '൬': '6', 'sixth': '6', '6th': '6',
 
     // Rank 7
-    'ഏഴ്': '7', 'ഏഴു': '7', 'ഏഴ': '7', 'സെവൻ': '7', '7': '7', 'seven': '7', '൭': '7', 'seventh': '7', '7th': '7',
+    'ഏഴ്': '7', 'ഏഴു': '7', 'ഏഴ': '7', 'ഏഴേ': '7', 'സെവൻ': '7', 'സെവെൻ': '7', 'സെവന്': '7', '7': '7', 'seven': '7', '൭': '7', 'seventh': '7', '7th': '7',
 
     // Rank 8
-    'എട്ട്': '8', 'എട്ടു': '8', 'എട്ട': '8', 'എയ്റ്റ്': '8', '8': '8', 'eight': '8', '൮': '8', 'eighth': '8', '8th': '8'
+    'എട്ട്': '8', 'എട്ടു': '8', 'എട്ട': '8', 'എട്ടേ': '8', 'എയ്റ്റ്': '8', 'എയിറ്റ്': '8', 'എയ്റ്റ': '8', 'എയിറ്റ': '8', 'ഏറ്റ്': '8', 'ഏട്ട്': '8', 'ഐറ്റ്': '8', '8': '8', 'eight': '8', '൮': '8', 'eighth': '8', '8th': '8'
 };
 
 // Malayalam command words
@@ -108,10 +109,10 @@ const ML_COMMANDS = {
     help: ['സഹായം', 'ഹെൽപ്', 'help', 'എന്താ ചെയ്യേണ്ടത്'],
     newGame: ['പുതിയ കളി', 'ന്യൂ ഗെയിം', 'new game', 'പുതിയഗെയിം', 'restart'],
     castle: ['കോട്ട കെട്ടുക', 'കോട്ടകെട്ടുക', 'ക്യാസിൽ', 'castle', 'castling'],
-    castleKing: ['കിങ് സൈഡ്', 'രാജാവിന്റെ ഭാഗം', 'kingside', 'short castle', 'ഷോർട്ട്'],
-    castleQueen: ['ക്വീൻ സൈഡ്', 'മന്ത്രിയുടെ ഭാഗം', 'queenside', 'long castle', 'ലോങ്'],
+    castleKing: ['കിങ് സൈഡ്', 'രാജാവിന്റെ ഭാഗം', 'kingside', 'king side', 'short castle', 'ഷോർട്ട്'],
+    castleQueen: ['ക്വീൻ സൈഡ്', 'മന്ത്രിയുടെ ഭാഗം', 'queenside', 'queen side', 'long castle', 'ലോങ്'],
     // Voice modal & navigation commands
-    close: ['ക്ലോസ്', 'അടയ്ക്കുക', 'അടക്ക്', 'ബാക്ക്', 'മടങ്ങുക', 'വേണ്ട', 'എക്സിറ്റ്', 'close', 'exit', 'തുടങ്ങുക', 'തുടരുക', 'കളിക്കാം', 'കളി', 'hide'],
+    close: ['ക്ലോസ്', 'അടയ്ക്കുക', 'അടക്ക്', 'ബാക്ക്', 'മടങ്ങുക', 'വേണ്ട', 'എക്സിറ്റ്', 'close', 'exit', 'hide'],
     confirm: ['ശരി', 'ശരിയാണ്', 'യെസ്', 'ഓകെ', 'ok', 'okay', 'yes', 'proceed', 'മാറ്റൂ', 'ചെയ്യ്', 'തീർച്ചയായും', 'ശരിയായി', 'നീക്കൂ', 'move', 'done', 'go', 'ശരി തന്നെ'],
     cancel: ['വേണ്ട', 'ക്യാൻസൽ', 'cancel', 'no', 'മാറ്റുക', 'റദ്ദാക്കുക', 'വേണ്ടതില്ല', 'നോ', 'തെറ്റാണ്', 'റോങ്', 'wrong', 'അല്ല'],
     // Difficulty
@@ -122,6 +123,9 @@ const ML_COMMANDS = {
     friendGame: ['സുഹൃത്ത്', 'ഫ്രണ്ട്', 'friend', 'രണ്ടുപേർ', 'two player', 'multiplayer'],
     stopListening: ['നിർത്തുക', 'സ്റ്റോപ്പ്', 'stop listening', 'മൈക്ക് ഓഫ്'],
     startListening: ['കേൾക്കുക', 'മൈക്ക് ഓൺ', 'listen', 'start listening'],
+    // Language switching
+    switchML: ['മലയാളം', 'മലയാളത്തിൽ', 'malayalam'],
+    switchEN: ['ഇംഗ്ലീഷ്', 'ഇംഗ്ലീഷിൽ', 'english'],
     // Settings, navigation & UI options
     settings: ['സെറ്റിംഗ്സ്', 'ക്രമീകരണങ്ങൾ', 'settings', 'ഓപ്ഷൻ', 'options'],
     history: ['ഹിസ്റ്ററി', 'നീക്കങ്ങൾ', 'history', 'moves list', 'ലിസ്റ്റ്'],
@@ -227,17 +231,25 @@ const App = {
     botDepth: 2,
     isListening: false,
     isBotThinking: false,
+    isBoardFlipped: false,
     coachMode: true,
     soundEnabled: true,
-    voiceLang: 'auto',
+    voiceLang: localStorage.getItem('chess_voice_lang') || 'auto',
+    confirmMode: localStorage.getItem('chess_confirm_mode') || 'fast',
     recognition: null,
+    recognitions: {},
+    recognitionRunning: false,
     timer: null,
+    botTimer: null,
+    bannerResetTimer: null,
     elapsedSeconds: 0,
     capturedPieces: { w: [], b: [] },
     lastMoveFrom: null,
     lastMoveTo: null,
     pendingPromotion: null,
     moveCount: 0,
+    currentTipIndex: -1,
+    wakeLock: null,
     // Custom introduction state
     isIntroPlaying: false,
     introTextML: localStorage.getItem('chess_intro_ml') || 'ചതുരംഗത്തിലേക്ക് സ്വാഗതം! കളി ആരംഭിക്കുന്നു. നിങ്ങൾ വെള്ള കരുക്കൾ ആണ്. കരുവിന്റെ പേരോ കളങ്ങളോ പറയുക.',
@@ -265,7 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initDiagnostics();
     initWakeLock();
 
-    // Hide loading screen after brief delay
+    // Hide loading screen quickly so player can start immediately
     setTimeout(() => {
         const loadingEl = document.getElementById('loading-screen');
         if (loadingEl) {
@@ -274,26 +286,40 @@ document.addEventListener('DOMContentLoaded', () => {
                 loadingEl.style.display = 'none';
                 // *** HANDS-FREE: Start introduction first, game starts when intro finishes ***
                 autoStartGame();
-            }, 800);
+            }, 350);
         }
-    }, 1200);
+    }, 450);
 });
 
 function playIntroduction(onFinished) {
     App.isIntroPlaying = true;
-    setCommandText('🎙️ ആമുഖം പറയുന്നു... Introduction playing...');
+    let finished = false;
+    const done = () => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(App.introTimer);
+        finishIntroduction(onFinished);
+    };
+
+    setCommandText('🎙️ ആമുഖം പറയുന്നു... Tap mic or board to skip');
     showToast('🎙️ ആമുഖം കേൾക്കുന്നു... (Introduction)', 'info');
 
-    speakML(
-        App.introTextML,
-        App.introTextEN,
-        () => {
-            finishIntroduction(onFinished);
-        }
-    );
+    // Start listening immediately if user wants to barge in, or finish intro cleanly if browser blocks autoplay TTS
+    App.introTimer = setTimeout(done, 10000);
+    speakML(App.introTextML, App.introTextEN, done);
+}
+
+function skipIntroductionIfPlaying() {
+    if (!App.isIntroPlaying) return false;
+    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) { }
+    TTS.speaking = false;
+    clearTimeout(App.introTimer);
+    finishIntroduction();
+    return true;
 }
 
 function finishIntroduction(onFinished) {
+    if (!App.isIntroPlaying && App.timer) return;
     App.isIntroPlaying = false;
     playGameStartSound();
     startTimer();
@@ -308,6 +334,7 @@ function autoStartGame() {
     App.playerColor = 'w';
     App.gameMode = 'bot';
     App.botDepth = 2;
+    App.isBoardFlipped = false;
 
     document.getElementById('white-name').textContent = 'You / നിങ്ങൾ';
     document.getElementById('white-subtitle').textContent = 'Player';
@@ -315,11 +342,12 @@ function autoStartGame() {
     document.getElementById('black-subtitle').textContent = 'Beginner / തുടക്കക്കാരൻ';
 
     initGame();
-    // Do not start timer or listen yet — play intro first!
+    // Do not start timer yet — play intro first (auto-starts mic & timer as soon as intro completes or skips)
     playIntroduction();
 }
 
 function initGame() {
+    clearTimeout(App.botTimer);
     App.chess = new Chess();
     App.capturedPieces = { w: [], b: [] };
     App.lastMoveFrom = null;
@@ -328,11 +356,18 @@ function initGame() {
     App.elapsedSeconds = 0;
     App.isBotThinking = false;
     App.pendingPromotion = null;
+    selectedSquare = null;
+    VOICE.confirm = null;
+    VOICE.pendingChoice = null;
+    VOICE.lastKey = '';
+    VOICE.lastAt = 0;
+    showThinking(false);
     resetStagedMove();
     stopTimer();
     renderBoard();
     updateStatusPanel();
     updateCapturedPieces();
+    updateMoveHistory();
     clearHighlights();
 }
 
@@ -346,20 +381,22 @@ function renderBoard() {
     boardEl.innerHTML = '';
 
     const board = App.chess.board();
-    // Render from rank 8 (top) to rank 1 (bottom)
+    // Render visual grid top-to-bottom, left-to-right (honouring App.isBoardFlipped natively)
     for (let row = 0; row < 8; row++) {
         for (let col = 0; col < 8; col++) {
-            const file = FILES[col];
-            const rank = RANKS[7 - row];
+            const boardRow = App.isBoardFlipped ? (7 - row) : row;
+            const boardCol = App.isBoardFlipped ? (7 - col) : col;
+            const file = FILES[boardCol];
+            const rank = RANKS[7 - boardRow];
             const square = file + rank;
-            const isLight = (row + col) % 2 === 0;
+            const isLight = (boardRow + boardCol) % 2 === 0;
 
             const squareEl = document.createElement('div');
             squareEl.className = `square ${isLight ? 'light' : 'dark'}`;
             squareEl.dataset.square = square;
             squareEl.id = `sq-${square}`;
 
-            // Coordinate labels
+            // Coordinate labels along visual bottom & left edges
             if (row === 7) {
                 const fileLabel = document.createElement('span');
                 fileLabel.className = 'coord-file';
@@ -374,7 +411,7 @@ function renderBoard() {
             }
 
             // Piece
-            const piece = board[row][col];
+            const piece = board[boardRow][boardCol];
             if (piece) {
                 const pieceEl = document.createElement('span');
                 const key = (piece.color === 'w' ? 'w' : 'b') + piece.type.toUpperCase();
@@ -457,8 +494,12 @@ function highlightLegalMoves(square) {
 let selectedSquare = null;
 
 function handleSquareClick(square) {
-    if (App.isBotThinking) return;
+    skipIntroductionIfPlaying();
+    if (App.isBotThinking || App.pendingPromotion) return;
     if (App.gameMode === 'bot' && App.chess.turn() !== App.playerColor) return;
+
+    VOICE.confirm = null;
+    VOICE.pendingChoice = null;
 
     const piece = App.chess.get(square);
 
@@ -466,11 +507,13 @@ function handleSquareClick(square) {
         // Try to move
         const moveResult = tryMove(selectedSquare, square);
         selectedSquare = null;
-        clearHighlights();
-        if (!moveResult && piece && piece.color === App.chess.turn()) {
-            // Clicked on own piece — select it instead
-            selectedSquare = square;
-            highlightLegalMoves(square);
+        if (!moveResult) {
+            clearHighlights();
+            if (piece && piece.color === App.chess.turn()) {
+                // Clicked on own piece — select it instead
+                selectedSquare = square;
+                highlightLegalMoves(square);
+            }
         }
     } else if (piece && piece.color === App.chess.turn()) {
         selectedSquare = square;
@@ -496,6 +539,9 @@ function tryMove(from, to, promotionPiece) {
         }
     }
 
+    const trackBlunder = App.coachMode && App.gameMode === 'bot' && App.chess.turn() === App.playerColor;
+    const evalBefore = trackBlunder ? evaluateBoard(App.chess) : null;
+
     const move = App.chess.move({
         from: from,
         to: to,
@@ -503,15 +549,16 @@ function tryMove(from, to, promotionPiece) {
     });
 
     if (move) {
-        executeMove(move);
+        executeMove(move, evalBefore);
         return true;
     }
     return false;
 }
 
-function executeMove(move) {
+function executeMove(move, evalBefore = null) {
     VOICE.confirm = null;
     VOICE.pendingChoice = null;
+    selectedSquare = null;
     // Reset staged move upon execution
     resetStagedMove();
 
@@ -540,19 +587,19 @@ function executeMove(move) {
 
     // Check game end
     if (App.chess.game_over()) {
-        setTimeout(() => handleGameOver(), 500);
+        setTimeout(() => handleGameOver(), 400);
         return;
     }
 
     // Coach mode — blunder detection for player's move
     if (App.coachMode && App.gameMode === 'bot' && move.color === App.playerColor) {
-        checkForBlunder(move);
+        checkForBlunder(move, evalBefore);
     }
 
     // Bot's turn
     if (App.gameMode === 'bot' && App.chess.turn() !== App.playerColor) {
         clearTimeout(App.botTimer);
-        App.botTimer = setTimeout(() => botMove(), 500);
+        App.botTimer = setTimeout(() => botMove(), 280);
     }
 
     // Show a random tip
@@ -614,7 +661,7 @@ function describeMoveEN(move) {
 
 
 // ============================================================
-// 6. CHESS AI (Minimax with Alpha-Beta Pruning)
+// 6. CHESS AI (Minimax with Alpha-Beta Pruning & Move Ordering)
 // ============================================================
 
 function botMove() {
@@ -625,11 +672,15 @@ function botMove() {
     setCommandText('Bot is thinking... / ബോട്ട് ചിന്തിക്കുന്നു...');
 
     setTimeout(() => {
+        let moved = false;
         try {
-            const result = findBestMove(App.chess, Math.min(App.botDepth, 3));
+            const targetDepth = App.botDepth <= 2 ? 2 : App.botDepth <= 4 ? 3 : 4;
+            const timeLimitMs = App.botDepth <= 2 ? 150 : App.botDepth <= 4 ? 300 : 450;
+            const result = findBestMove(App.chess, targetDepth, timeLimitMs);
             if (result && result.move) {
                 const move = App.chess.move(result.move);
                 if (move) {
+                    moved = true;
                     executeMove(move);
                 }
             }
@@ -638,57 +689,84 @@ function botMove() {
         } finally {
             App.isBotThinking = false;
             showThinking(false);
-            setCommandText('⚔ Ready — Say your move! (e.g. "e2 e4" or "കുതിര f3")');
+            if (!moved) {
+                setCommandText('⚔ Ready — Say your move! (e.g. "e2 e4" or "കുതിര f3")');
+            }
         }
-    }, 80);
+    }, 50);
 }
 
-function findBestMove(chess, depth) {
-    const moves = chess.moves();
-    if (moves.length === 0) return null;
+function orderMoves(moves) {
+    return moves.sort((a, b) => {
+        const sa = (a.captured ? (PIECE_VALUES[a.captured] * 10 - PIECE_VALUES[a.piece]) : 0) + (a.promotion ? 800 : 0) + (a.san.includes('+') ? 50 : 0);
+        const sb = (b.captured ? (PIECE_VALUES[b.captured] * 10 - PIECE_VALUES[b.piece]) : 0) + (b.promotion ? 800 : 0) + (b.san.includes('+') ? 50 : 0);
+        return sb - sa;
+    });
+}
 
-    // Add some randomness at lower depths for variety
-    const shuffled = shuffleArray([...moves]);
+function findBestMove(chess, maxDepth, timeLimitMs = 450) {
+    const rawMoves = chess.moves({ verbose: true });
+    if (rawMoves.length === 0) return null;
 
-    let bestMove = null;
-    let bestScore = chess.turn() === 'w' ? -Infinity : Infinity;
+    // Slight randomization before move ordering for variety among equal moves
+    const baseMoves = orderMoves(shuffleArray([...rawMoves]));
+    const maximizing = chess.turn() === 'w';
+    const deadline = Date.now() + timeLimitMs;
 
-    for (const move of shuffled) {
-        chess.move(move);
-        const score = minimax(chess, depth - 1, -Infinity, Infinity, chess.turn() === 'w');
-        chess.undo();
+    let bestMove = baseMoves[0].san;
+    let bestScore = maximizing ? -Infinity : Infinity;
 
-        if (chess.turn() === 'w') {
-            if (score > bestScore) {
-                bestScore = score;
-                bestMove = move;
+    const startDepth = maxDepth >= 3 ? 2 : maxDepth;
+    for (let d = startDepth; d <= maxDepth; d++) {
+        let iterBestMove = bestMove;
+        let iterBestScore = maximizing ? -Infinity : Infinity;
+        let timedOut = false;
+
+        // Put previous iteration's best move first
+        const ordered = baseMoves.slice().sort((a, b) => (a.san === bestMove ? -1 : b.san === bestMove ? 1 : 0));
+
+        for (const move of ordered) {
+            if (d > startDepth && Date.now() > deadline) { timedOut = true; break; }
+            chess.move(move);
+            const score = minimax(chess, d - 1, -Infinity, Infinity, !maximizing, deadline, d > startDepth);
+            chess.undo();
+
+            if (score === null) { timedOut = true; break; }
+
+            if (maximizing) {
+                if (score > iterBestScore) { iterBestScore = score; iterBestMove = move.san; }
+            } else {
+                if (score < iterBestScore) { iterBestScore = score; iterBestMove = move.san; }
             }
+        }
+        if (!timedOut) {
+            bestMove = iterBestMove;
+            bestScore = iterBestScore;
         } else {
-            if (score < bestScore) {
-                bestScore = score;
-                bestMove = move;
-            }
+            break;
         }
     }
 
     return { move: bestMove, score: bestScore };
 }
 
-function minimax(chess, depth, alpha, beta, maximizing) {
+function minimax(chess, depth, alpha, beta, maximizing, deadline = Infinity, checkTime = false) {
+    if (checkTime && Date.now() > deadline) return null;
     if (depth === 0 || chess.game_over()) {
         return evaluateBoard(chess);
     }
 
-    const moves = chess.moves();
+    const moves = orderMoves(chess.moves({ verbose: true }));
 
     if (maximizing) {
         let maxEval = -Infinity;
         for (const move of moves) {
             chess.move(move);
-            const evalScore = minimax(chess, depth - 1, alpha, beta, false);
+            const evalScore = minimax(chess, depth - 1, alpha, beta, false, deadline, checkTime);
             chess.undo();
-            maxEval = Math.max(maxEval, evalScore);
-            alpha = Math.max(alpha, evalScore);
+            if (evalScore === null) return null;
+            if (evalScore > maxEval) maxEval = evalScore;
+            if (evalScore > alpha) alpha = evalScore;
             if (beta <= alpha) break;
         }
         return maxEval;
@@ -696,10 +774,11 @@ function minimax(chess, depth, alpha, beta, maximizing) {
         let minEval = Infinity;
         for (const move of moves) {
             chess.move(move);
-            const evalScore = minimax(chess, depth - 1, alpha, beta, true);
+            const evalScore = minimax(chess, depth - 1, alpha, beta, true, deadline, checkTime);
             chess.undo();
-            minEval = Math.min(minEval, evalScore);
-            beta = Math.min(beta, evalScore);
+            if (evalScore === null) return null;
+            if (evalScore < minEval) minEval = evalScore;
+            if (evalScore < beta) beta = evalScore;
             if (beta <= alpha) break;
         }
         return minEval;
@@ -735,10 +814,6 @@ function evaluateBoard(chess) {
         }
     }
 
-    // Mobility bonus
-    const currentMoves = chess.moves().length;
-    score += (chess.turn() === 'w' ? 1 : -1) * currentMoves * 2;
-
     return score;
 }
 
@@ -755,59 +830,52 @@ function shuffleArray(arr) {
 // 7. BLUNDER DETECTION & HINTS
 // ============================================================
 
-function checkForBlunder(move) {
-    // Evaluate position before and after the move
-    // Simple heuristic: if material balance shifted significantly against the player
-    const evalAfter = evaluateBoard(App.chess);
-    const threshold = App.playerColor === 'w' ? -150 : 150;
+function checkForBlunder(move, evalBefore = null) {
+    const movedPiece = App.chess.get(move.to);
+    if (!movedPiece || PIECE_VALUES[movedPiece.type] <= 100) return;
 
-    // Check if evaluation is significantly worse
-    if ((App.playerColor === 'w' && evalAfter < threshold) ||
-        (App.playerColor === 'b' && evalAfter > -threshold)) {
+    const opponentMoves = App.chess.moves({ verbose: true });
+    const capturesOnMoved = opponentMoves.filter(m => m.to === move.to && m.captured);
+    if (!capturesOnMoved.length) return;
 
-        // Check if a piece is hanging
-        const prevBoard = App.chess.board();
-        const moveSquare = move.to;
-        const movedPiece = App.chess.get(moveSquare);
+    // Find lowest-value attacker on the moved piece
+    const minAttackerVal = Math.min(...capturesOnMoved.map(m => PIECE_VALUES[m.piece] || 900));
+    const movedVal = PIECE_VALUES[movedPiece.type];
+    const isDefended = checkDefended(move.to);
 
-        if (movedPiece) {
-            // Check if the moved piece is attacked
-            const opponentMoves = App.chess.moves({ verbose: true });
-            const isAttacked = opponentMoves.some(m => m.to === moveSquare);
-            const isDefended = checkDefended(moveSquare, move.color);
+    const losesMaterial = !isDefended || minAttackerVal < movedVal;
+    if (!losesMaterial) return;
 
-            if (isAttacked && !isDefended && PIECE_VALUES[movedPiece.type] > 100) {
-                const pieceName = PIECE_NAMES_ML[movedPiece.type];
-                const warning = `⚠️ ശ്രദ്ധിക്കുക! ${pieceName} ആക്രമിക്കപ്പെട്ടിരിക്കുന്നു!`;
-                showHint(warning);
-                playErrorSound();
-                showToast(warning, 'warning');
-            }
-        }
+    if (evalBefore !== null) {
+        const evalAfter = evaluateBoard(App.chess);
+        const drop = App.playerColor === 'w' ? (evalBefore - evalAfter) : (evalAfter - evalBefore);
+        // If move itself won big material, only warn if net hanging risk is real
+        if (drop < -50 && isDefended) return;
     }
+
+    const pieceName = PIECE_NAMES_ML[movedPiece.type];
+    const warning = `⚠️ ശ്രദ്ധിക്കുക! ${pieceName} (${move.to}) അപകടത്തിലാണ്!`;
+    showHint(warning);
+    showToast(warning, 'warning');
 }
 
-function checkDefended(square, color) {
-    // Simple check: see if any friendly piece can recapture on that square
+function checkDefended(square) {
     const tempChess = new Chess(App.chess.fen());
-    // Simulate opponent taking the piece
     const opMoves = tempChess.moves({ verbose: true });
-    const capture = opMoves.find(m => m.to === square && m.captured);
-    if (capture) {
-        tempChess.move(capture);
-        const recaptures = tempChess.moves({ verbose: true });
-        return recaptures.some(m => m.to === square);
-    }
-    return true;
+    const captures = opMoves.filter(m => m.to === square && m.captured);
+    if (!captures.length) return true;
+    // Simulate the capture using the lowest-value attacker
+    captures.sort((a, b) => (PIECE_VALUES[a.piece] || 0) - (PIECE_VALUES[b.piece] || 0));
+    tempChess.move(captures[0]);
+    const recaptures = tempChess.moves({ verbose: true });
+    return recaptures.some(m => m.to === square);
 }
 
 function getHintMove() {
     if (App.chess.game_over()) return null;
 
-    // Use a deeper search for the hint
-    const hintDepth = Math.max(App.botDepth, 3);
-    const result = findBestMove(App.chess, hintDepth);
-    return result;
+    const hintDepth = Math.min(Math.max(App.botDepth, 3), 4);
+    return findBestMove(App.chess, hintDepth, 350);
 }
 
 function showHintToUser() {
@@ -845,30 +913,34 @@ function showRandomTip() {
 
 
 // ============================================================
-// 8. VOICE ENGINE  (Malayalam + English, legality-constrained)
+// 8. VOICE ENGINE  (Malayalam + English, fast & legality-constrained)
 // ------------------------------------------------------------
 // Design notes
-//  * The browser's recogniser (esp. ml-IN) often reports confidence = 0,
-//    so confidence is only a *soft weight*. Accuracy comes from matching
-//    every alternative against the LEGAL moves of the current position
-//    (there are only ~20-40 of them), tolerating known sound-alikes
-//    (b/d/e/c/g, a/h, 2/3, 7/8 ...) and asking when two moves tie.
-//  * Only final recognition results can trigger an action; interim text is preview-only.
-//  * "Not understood" is silent (no beep) so nothing blocks the next word.
-//  * Auto mode runs Malayalam and English recognisers; uncertain moves need confirmation.
+//  * Only ONE SpeechRecognition session runs at a time so ml-IN and en-IN
+//    never fight over the browser microphone or trigger abort loops.
+//  * In Auto mode, ml-IN listens first (handling Malayalam + English/Latin
+//    coordinates) and automatically switches to en-IN if repeated phrases miss.
+//  * Literal, unambiguous legal moves execute IMMEDIATELY (including via a
+//    stability-checked interim fast-path) so chess stays fast; only fuzzy
+//    sound-alike guesses or close ties ask for confirmation.
 // ============================================================
 
 const VOICE = {
-    lang: 'ml-IN',          // language currently used by the recogniser
-    auto: true,             // listen with both ml-IN and en-IN
-    handled: new Set(),     // result indexes already acted on in this session
+    lang: 'ml-IN',          // active recognizer language ('ml-IN' or 'en-IN')
+    auto: true,             // auto-switch between ml-IN and en-IN if needed
     failStreak: 0,
     restartTimer: null,
-    restartDelay: 60,
+    restartDelay: 50,
     lastKey: '',
     lastAt: 0,
+    lastResultAt: 0,
+    lastCommand: '',
+    lastCommandAt: 0,
+    confirm: null,
     pendingChoice: null,
-    lastNetToast: 0
+    lastNetToast: 0,
+    stableTimer: null,
+    stableKey: ''
 };
 
 // ---------- extra vocabulary (merged into the original dictionaries) ----------
@@ -938,7 +1010,7 @@ fillMap(V.piece, {
 });
 
 // (learned aliases are applied after dictionaries are built, see applyLearned)
-const SUFFIX_RE = /(ിലേക്ക|ലേക്ക|യില|ില|യെ|ിനെ|നെ|ത്തെ|ുടെ)$/;
+const SUFFIX_RE = /(ിലേക്ക|ലേക്ക|യില|ില|ിന്|ിന|ത്തെക്ക|ത്തേക്ക|യെ|ിനെ|നെ|ത്തെ|ുടെ|ൽനിന്ന|ിൽനിന്ന)$/;
 
 function vlookup(map, tok) {
     const k = vkey(tok);
@@ -963,7 +1035,7 @@ function pieceCands(tok) {
     const exact = vlookup(V.piece, tok);
     if (exact) return [{ v: exact, w: 1 }];
     const k = vkey(tok);
-    if (k.length >= (HAS_ML.test(k) ? 4 : 4)) {
+    if (k.length >= 4) {
         for (const [word, type] of V.piece) {
             if (word.length >= 4 && lev(k, word) <= 1) return [{ v: type, w: 0.6 }];
         }
@@ -981,10 +1053,20 @@ const FILE_SIB = {
     g: [['b', .45], ['c', .45], ['d', .45], ['e', .45]],
     a: [['h', .4]], h: [['a', .4]]
 };
+// Extra non-file letters that en-IN often mishears from E-set letters (b, c, d, e, g)
+const FILE_EXTRA_FUZZY = {
+    t: [['d', .4], ['b', .35], ['c', .35], ['e', .35], ['g', .35]],
+    v: [['b', .4], ['d', .35], ['e', .35], ['g', .35]],
+    p: [['b', .35], ['d', .35], ['e', .35]]
+};
 const RANK_SIB = {};   // digits are recognised reliably; never guess a different rank
 
 function fileCands(tok) {
-    const f = /^[a-h]$/.test(tok) ? tok : vlookup(V.file, tok);
+    const k = normText(tok).trim();
+    if (FILE_EXTRA_FUZZY[k]) {
+        return FILE_EXTRA_FUZZY[k].map(([v, w]) => ({ v, w }));
+    }
+    const f = /^[a-h]$/.test(k) ? k : vlookup(V.file, tok);
     if (!f) return null;
     return [{ v: f, w: 1 }].concat((FILE_SIB[f] || []).map(([v, w]) => ({ v, w })));
 }
@@ -998,10 +1080,40 @@ function isKnownWord(w) {
     return /^[a-h][1-8]$/.test(w) || vlookup(V.file, w) !== undefined || vlookup(V.rank, w) !== undefined || vlookup(V.piece, w) !== undefined;
 }
 
-function splitCompound(w) {
+function splitTwoSquares(w) {
+    for (let p = 2; p < w.length - 1; p++) {
+        const left = w.slice(0, p), right = w.slice(p);
+        const s1 = splitFileRank(left), s2 = splitFileRank(right);
+        if (s1 && s2) return [...s1, ...s2];
+    }
+    return null;
+}
+
+function splitFileRank(w) {
+    if (/^[a-h][1-8]$/.test(w)) return [w[0], w[1]];
     for (let p = 1; p < w.length; p++) {
         const l = w.slice(0, p), r = w.slice(p);
         if (vlookup(V.file, l) !== undefined && vlookup(V.rank, r) !== undefined) return [l, r];
+    }
+    return null;
+}
+
+function splitCompound(w) {
+    const fr = splitFileRank(w);
+    if (fr) return fr;
+    // Piece + File or Piece + File + Rank (e.g. "കുതിരഎഫ്", "കുതിരഎഫ്ത്രീ")
+    for (let p = 2; p < w.length; p++) {
+        const head = w.slice(0, p), tail = w.slice(p);
+        if (vlookup(V.piece, head) !== undefined) {
+            if (vlookup(V.file, tail) !== undefined) return [head, tail];
+            const tailFr = splitFileRank(tail);
+            if (tailFr) return [head, ...tailFr];
+        }
+    }
+    // Two joined squares (e.g. "ഇരണ്ട്ഇനാല്")
+    if (w.length >= 4) {
+        const two = splitTwoSquares(w);
+        if (two) return two;
     }
     return null;
 }
@@ -1024,18 +1136,48 @@ function slotFrom(fc, rc) {
     return out;
 }
 
-function extractSlots(tokens) {
+function extractSlotsAndDisambig(tokens) {
     const slots = [];
+    const consumed = new Set();
     for (let i = 0; i < tokens.length; i++) {
         const t = tokens[i];
-        if (/^[a-h][1-8]$/.test(t)) { slots.push(slotFrom(fileCands(t[0]), rankCands(t[1]))); continue; }
+        if (/^[a-h][1-8]$/.test(t)) {
+            slots.push(slotFrom(fileCands(t[0]), rankCands(t[1])));
+            consumed.add(i);
+            continue;
+        }
         const fc = fileCands(t);
         if (fc && i + 1 < tokens.length) {
             const rc = rankCands(tokens[i + 1]);
-            if (rc) { slots.push(slotFrom(fc, rc)); i++; }
+            if (rc) {
+                slots.push(slotFrom(fc, rc));
+                consumed.add(i);
+                consumed.add(i + 1);
+                i++;
+            }
         }
     }
-    return slots;
+    // Any unconsumed file/rank token (e.g. "d takes e4", "knight g f3", "rook 1 d4")
+    let disambigFile = null;
+    let disambigRank = null;
+    if (slots.length === 1) {
+        for (let i = 0; i < tokens.length; i++) {
+            if (consumed.has(i)) continue;
+            const tok = tokens[i];
+            if (/^[a-h]$/.test(tok) || vlookup(V.file, tok)) {
+                const f = /^[a-h]$/.test(tok) ? tok : vlookup(V.file, tok);
+                if (f) disambigFile = f;
+            } else if (/^[1-8]$/.test(tok) || vlookup(V.rank, tok)) {
+                const r = /^[1-8]$/.test(tok) ? tok : vlookup(V.rank, tok);
+                if (r) disambigRank = r;
+            }
+        }
+    }
+    return { slots, disambigFile, disambigRank };
+}
+
+function extractSlots(tokens) {
+    return extractSlotsAndDisambig(tokens).slots;
 }
 
 function parseMoveSpeech(text) {
@@ -1046,9 +1188,12 @@ function parseMoveSpeech(text) {
         if (pc && (!piece || pc[0].w > piece[0].w)) piece = pc;
         if (piece && piece[0].w === 1) break;
     }
+    const { slots, disambigFile, disambigRank } = extractSlotsAndDisambig(tokens);
     return {
         tokens,
-        slots: extractSlots(tokens),
+        slots,
+        disambigFile,
+        disambigRank,
         piece,
         compact: String(text || '').toLowerCase().replace(/[^a-z0-9=\-+#]/g, '')
     };
@@ -1057,7 +1202,11 @@ function parseMoveSpeech(text) {
 
 // ---------- 8.0 state "wash-out": nothing stale survives a bad input ----------
 const READY_TEXT = '⚔ Ready — Say your move! (e.g. "e2 e4" or "കുതിര f3")';
-const YES_WORDS = ['ശരി', 'ശെരി', 'അതെ', 'ഓകെ', 'ഓക്കെ', 'യെസ്', 'സമ്മതം', 'yes', 'ok', 'okay', 'correct', 'confirm', 'right', 'yeah'];
+const YES_WORDS = [
+    'ശരി', 'ശെരി', 'ശരിയാണ്', 'ശരി തന്നെ', 'അതെ', 'ഓകെ', 'ഓക്കെ', 'യെസ്', 'സമ്മതം',
+    'ചെയ്യ്', 'നീക്കൂ', 'മാറ്റൂ', 'തീർച്ചയായും', 'ശരിയായി',
+    'yes', 'ok', 'okay', 'correct', 'confirm', 'right', 'yeah', 'proceed', 'done', 'go'
+];
 
 function restoreBanner() {
     const d = document.getElementById('command-display');
@@ -1150,6 +1299,12 @@ function genCandidates(p, legal, staged) {
     const sl = p.slots;
     const pieceMatchW = type => (!p.piece ? 1 : (p.piece.find(x => x.v === type) || { w: 0 }).w);
     const turn = App.chess.turn();
+    const disambigBoost = m => {
+        let boost = 1;
+        if (p.disambigFile && m.from[0] !== p.disambigFile) boost *= 0.25;
+        if (p.disambigRank && m.from[1] !== p.disambigRank) boost *= 0.25;
+        return boost;
+    };
 
     if (sl.length >= 2) {
         for (const a of sl[0]) for (const b of sl[1]) {
@@ -1171,13 +1326,13 @@ function genCandidates(p, legal, staged) {
             if (wantPiece) {
                 for (const pc of wantPiece) {
                     legal.filter(x => x.piece === pc.v && x.to === a.sq)
-                        .forEach(m => moves.push({ m, score: a.w * pc.w, fuzzy: fz || pc.w < 1 }));
+                        .forEach(m => moves.push({ m, score: a.w * pc.w * disambigBoost(m), fuzzy: fz || pc.w < 1 }));
                 }
             }
             if (!wantPiece || (!spokenPiece && moves.length === before)) {
                 const pawn = legal.filter(x => x.piece === 'p' && x.to === a.sq);
-                if (pawn.length) pawn.forEach(m => moves.push({ m, score: a.w, fuzzy: fz }));
-                else legal.filter(x => x.to === a.sq).forEach(m => moves.push({ m, score: a.w * 0.85, fuzzy: true }));
+                if (pawn.length) pawn.forEach(m => moves.push({ m, score: a.w * disambigBoost(m), fuzzy: fz }));
+                else legal.filter(x => x.to === a.sq).forEach(m => moves.push({ m, score: a.w * 0.85 * disambigBoost(m), fuzzy: true }));
             }
             // selecting one of our own pieces by its square
             const pc = App.chess.get(a.sq);
@@ -1202,7 +1357,7 @@ function genCandidates(p, legal, staged) {
             try {
                 const r = new Chess(App.chess.fen()).move(v, { sloppy: true });
                 const m = r && legal.find(x => x.from === r.from && x.to === r.to);
-                if (m) { moves.push({ m, score: 0.9, fuzzy: false }); break; }
+                if (m) { moves.push({ m, score: 0.95, fuzzy: false }); break; }
             } catch (e) { }
         }
     }
@@ -1211,12 +1366,20 @@ function genCandidates(p, legal, staged) {
 
 function detectCommand(text) {
     const modalOpen = !!document.querySelector('.modal-overlay.active');
-    if (modalOpen && (matchCommand(text, ML_COMMANDS.close) || matchCommand(text, ML_COMMANDS.cancel))) return 'close';
+    if (modalOpen && (matchCommand(text, ML_COMMANDS.close) || matchCommand(text, ML_COMMANDS.cancel) || matchCommand(text, ['back']))) return 'close';
     if (App.pendingPromotion) return null;
-    const order = ['cancel', 'help', 'undo', 'resign', 'hint', 'settings', 'history', 'flip', 'castle',
-        'newGame', 'friendGame', 'easy', 'medium', 'hard', 'stopListening', 'startListening', 'soundToggle'];
-    for (const n of order) if (matchCommand(text, ML_COMMANDS[n])) return n;
     if (modalOpen && matchCommand(text, ML_COMMANDS.startGame)) return 'startGame';
+    const order = ['cancel', 'help', 'undo', 'resign', 'hint', 'settings', 'history', 'flip', 'castle',
+        'newGame', 'friendGame', 'easy', 'medium', 'hard', 'switchML', 'switchEN', 'stopListening', 'startListening', 'soundToggle'];
+    for (const n of order) {
+        if (!matchCommand(text, ML_COMMANDS[n])) continue;
+        // "castle d1" means Rook to d1, not castling, unless kingside/queenside is said
+        if (n === 'castle' && !matchCommand(text, ML_COMMANDS.castleKing) && !matchCommand(text, ML_COMMANDS.castleQueen)) {
+            const p = parseMoveSpeech(text);
+            if (p.slots.length > 0) continue;
+        }
+        return n;
+    }
     return null;
 }
 
@@ -1333,17 +1496,27 @@ function interpretUtterance(alts) {
         // Anything involving a sound-alike guess needs a clearer lead.
         const need = (best.fuzzy || (second && second.fuzzy)) ? 1.35 : 1.05;
         if (!second || best.score >= second.score * need) {
+            // Note: ml-IN frequently returns confidence === 0 for valid utterances;
+            // only treat an explicit low positive confidence (< 0.45) as uncertain.
+            const confOk = best.confidence === 0 || best.confidence >= 0.45;
             return {
                 kind: 'move',
                 ...best,
-                certain: best.primary && best.confidence >= 0.75 && !best.primaryFuzzy && best.score >= 0.7,
-                single: parses[0].p.slots.length === 1
+                certain: !best.fuzzy && confOk && best.score >= 0.65,
+                single: parses[0].p.slots.length === 1 && !parses[0].p.piece,
+                hasPiece: !!parses[0].p.piece
             };
         }
         return { kind: 'choose', options: list.filter(e => e.score >= best.score * 0.5).slice(0, 3) };
     }
     if (bestSel) return { kind: 'select', sq: bestSel.sq, piece: bestSel.piece };
     if (pieceOnly) return { kind: 'piece', piece: pieceOnly.v };
+
+    // Commands heard in lower-ranked alternatives
+    for (let i = 1; i < alts.length; i++) {
+        const c = detectCommand(alts[i].text);
+        if (c) return { kind: 'command', name: c, text: alts[i].text };
+    }
 
     // Clear-but-illegal move (reported explicitly, not as "not understood")
     const p0 = parses[0].p;
@@ -1363,7 +1536,7 @@ function describeOption(o) {
     return `${PIECE_NAMES_EN[o.piece] || ''} ${o.from}→${o.to}`.trim();
 }
 
-function showChoice(options, heard) {
+function showChoice(options, heard = '') {
     VOICE.confirm = null;
     VOICE.pendingChoice = { options, heard, until: Date.now() + 9000 };
     clearHighlights();
@@ -1381,17 +1554,18 @@ function applyOutcome(out, alts, isFinal) {
     if (!isFinal) return;
     const heard = alts[0].text;
 
-    // While our own voice is talking, only accept things that clearly parse
+    // While our own voice is talking, allow valid commands/moves to barge in cleanly,
+    // while ignoring unparsed TTS echo.
     if (TTS.speaking) {
         if (out.kind === 'none' || out.kind === 'illegal') return;
-        window.speechSynthesis.cancel();
+        try { window.speechSynthesis.cancel(); } catch (e) { }
         TTS.speaking = false;
     }
 
     switch (out.kind) {
         case 'command':
             VOICE.failStreak = 0;
-            if (VOICE.auto && VOICE.lastCommand === out.name && Date.now() - VOICE.lastCommandAt < 1500) return;
+            if (VOICE.lastCommand === out.name && Date.now() - VOICE.lastCommandAt < 450) return;
             VOICE.lastCommand = out.name;
             VOICE.lastCommandAt = Date.now();
             markDone(heard);
@@ -1408,35 +1582,25 @@ function applyOutcome(out, alts, isFinal) {
             closeModal('modal-promotion');
             App.pendingPromotion = null;
             VOICE.failStreak = 0;
+            markDone(heard);
             tryMove(pp.from, pp.to, out.piece);
             return;
         }
 
-        case 'move':
+        case 'move': {
             if (!playerCanMove()) return;
             VOICE.failStreak = 0;
-            if (VOICE.auto && VOICE.pendingChoice && Date.now() < VOICE.pendingChoice.until && !out.fromChoice) return;
-            if (VOICE.auto && VOICE.confirm && Date.now() < VOICE.confirm.until) {
-                const current = VOICE.confirm;
-                if (current.from === out.from && current.to === out.to) return;
-                VOICE.confirm = null;
-                showChoice([
-                    { from: current.from, to: current.to, piece: current.piece },
-                    { from: out.from, to: out.to, piece: out.piece }
-                ], heard);
-                setCommandText('🌐 Malayalam and English heard different moves. Choose the correct move, then confirm it.');
-                return;
-            }
-            // Not 100% sure what was said -> show the move and ask, instead of guessing
-            if (VOICE.auto || !out.certain) {
+            const mustConfirm = App.confirmMode === 'always' || !out.certain;
+            if (mustConfirm && !out.fromChoice) {
                 VOICE.pendingChoice = null;
                 VOICE.confirm = { from: out.from, to: out.to, piece: out.piece, heard, until: Date.now() + 7000 };
                 clearHighlights();
                 const f = document.getElementById('sq-' + out.from), t = document.getElementById('sq-' + out.to);
                 if (f) f.classList.add('staged-from');
                 if (t) t.classList.add('staged-to');
+                document.getElementById('command-banner')?.classList.add('confirming');
                 setCommandText(`🤔 ${describeOption(out)} ? — "ശരി" (yes) / "വേണ്ട" (no)`);
-                speakML(`${PIECE_NAMES_ML[out.piece]} ${out.from} ൽ നിന്ന് ${out.to} ലേക്ക് നീക്കണോ? ശരി അല്ലെങ്കിൽ വേണ്ട എന്ന് പറയൂ.`,
+                speakML(`${PIECE_NAMES_ML[out.piece]} ${out.from} ൽ നിന്ന് ${out.to} ലേക്ക് നീക്കണോ? ശരി അല്ലെങ്കിൽ വേണ്ട പറയൂ.`,
                     `Move ${PIECE_NAMES_EN[out.piece]} from ${out.from} to ${out.to}? Say yes or no.`);
                 playSelectionSound();
                 return;
@@ -1447,6 +1611,7 @@ function applyOutcome(out, alts, isFinal) {
             if (out.fromChoice) learnFrom(out.heard, out.from, out.to, false);
             tryMove(out.from, out.to);
             return;
+        }
 
         case 'confirm-yes': {
             const c = VOICE.confirm;
@@ -1467,6 +1632,7 @@ function applyOutcome(out, alts, isFinal) {
 
         case 'choose':
             if (!playerCanMove()) return;
+            VOICE.failStreak = 0;
             showChoice(out.options, heard);
             speakML('ഏതാണ്? ഒന്നോ രണ്ടോ പറയൂ', 'Which one? Say one or two.');
             return;
@@ -1477,7 +1643,7 @@ function applyOutcome(out, alts, isFinal) {
             highlightLegalMoves(out.sq);
             App.stagedMove = { piece: out.piece, from: out.sq, to: null, awaitingConfirmation: false, moveObj: null };
             setCommandText(`📍 ${PIECE_NAMES_EN[out.piece]} (${out.sq}) selected. Say target square.`);
-            speakML(`${PIECE_NAMES_ML[out.piece]} ${out.sq} ൽ തിരഞ്ഞെടുത്തു. ലക്ഷ്യ കളം പറയൂ.`, `${PIECE_NAMES_EN[out.piece]} at ${out.sq} selected. Say the destination square.`);
+            speakML(`${out.sq} തിരഞ്ഞെടുത്തു. ലക്ഷ്യ കളം പറയൂ.`, `${PIECE_NAMES_EN[out.piece]} at ${out.sq}. Target square.`);
             playSelectionSound();
             return;
         }
@@ -1496,13 +1662,13 @@ function applyOutcome(out, alts, isFinal) {
                 highlightLegalMoves(froms[0]);
                 App.stagedMove = { piece: out.piece, from: froms[0], to: null, awaitingConfirmation: false, moveObj: null };
                 setCommandText(`📍 ${nameEN} (${froms[0]}) selected. Say target square.`);
-                speakML(`${PIECE_NAMES_ML[out.piece]} ${froms[0]} ൽ തിരഞ്ഞെടുത്തു. ലക്ഷ്യ കളം പറയൂ.`, `${nameEN} at ${froms[0]} selected. Say the destination square.`);
+                speakML(`${PIECE_NAMES_ML[out.piece]} ${froms[0]}. ലക്ഷ്യ കളം പറയൂ.`, `${nameEN} at ${froms[0]}. Target square.`);
             } else {
                 clearHighlights();
                 froms.forEach(sq => { const el = document.getElementById('sq-' + sq); if (el) el.classList.add('candidate-piece'); });
                 App.stagedMove = { piece: out.piece, from: null, to: null, awaitingConfirmation: false, moveObj: null };
-                setCommandText(`♟️ ${nameEN} selected. Which one? Say its source square (${froms.join(', ')}), then its destination.`);
-                speakML(`ഏത് ${PIECE_NAMES_ML[out.piece]} ആണ് നീക്കേണ്ടത്? ആദ്യം അത് നിൽക്കുന്ന കളം പറയൂ.`, `Which ${nameEN.toLowerCase()} should move? Say its starting square first.`);
+                setCommandText(`♟️ ${nameEN} selected. Say source (${froms.join(', ')}) or destination square.`);
+                speakML(`ഏത് ${PIECE_NAMES_ML[out.piece]}? കളം പറയൂ.`, `Which ${nameEN.toLowerCase()}? Say square.`);
             }
             playSelectionSound();
             return;
@@ -1510,8 +1676,6 @@ function applyOutcome(out, alts, isFinal) {
 
         case 'illegal':
             if (!isFinal || !playerCanMove()) return;
-            // Silent: no sound. Everything half-selected is cleared so the next
-            // command starts from a clean board.
             resetStagedMove(); VOICE.confirm = null; VOICE.pendingChoice = null;
             setCommandText(out.from
                 ? `❌ തെറ്റായ നീക്കം: ${out.from} → ${out.to} സാധ്യമല്ല (Illegal Move)`
@@ -1532,23 +1696,40 @@ function markDone(text) {
 function noteMiss(heard) {
     VOICE.failStreak++;
     setCommandText(`❓ കേട്ടത്: “${heard}” — വീണ്ടും പറയൂ. Try: "e2 e4" / "കുതിര f3"`);
+    // In Auto mode, if 2 consecutive utterances fail to parse, switch between ml-IN and en-IN
+    if (VOICE.auto && VOICE.failStreak >= 2) {
+        VOICE.failStreak = 0;
+        const nextLang = VOICE.lang === 'ml-IN' ? 'en-IN' : 'ml-IN';
+        const session = App.recognitions && App.recognitions[nextLang];
+        if (session && !session.unsupported) {
+            VOICE.lang = nextLang;
+            stopRecognitionSessions();
+            if (App.isListening) startRecognitionSessions();
+            updateMicUI(App.isListening);
+            showToast(nextLang === 'en-IN' ? '🌐 Switched to English (en-IN)' : '🌐 മലയാളത്തിലേക്ക് മാറി (ml-IN)', 'info');
+        }
+    }
 }
 
 function switchRecognitionLang() {
-    // Auto mode listens in both languages; select a fixed language in Settings to use one recogniser.
-    setRecognitionMode('auto');
+    const next = VOICE.lang === 'ml-IN' ? 'en-IN' : 'ml-IN';
+    setRecognitionMode(next);
 }
 
 function setRecognitionMode(lang) {
     if (lang === 'auto') {
         VOICE.auto = true;
-        VOICE.lang = 'ml-IN';
+        if (!VOICE.lang) VOICE.lang = 'ml-IN';
     } else {
         VOICE.auto = false;
         VOICE.lang = lang;
     }
     App.voiceLang = lang;
+    try { localStorage.setItem('chess_voice_lang', lang); } catch (e) { }
     VOICE.failStreak = 0;
+    document.querySelectorAll('#lang-selector .diff-option').forEach(b => {
+        b.classList.toggle('selected', b.dataset.lang === lang);
+    });
     stopRecognitionSessions();
     if (App.isListening) startRecognitionSessions();
 }
@@ -1559,12 +1740,14 @@ function dispatchCommand(name, text) {
     switch (name) {
         case 'close':
             closeAllModals();
-            speakML('അടച്ചു. കളി തുടരാം.', 'Closed. Let us continue the game.');
+            speakML('അടച്ചു. കളി തുടരാം.', 'Closed.');
             setCommandText('⚔ Ready — Say your move! / നീക്കം പറയൂ!');
             return;
         case 'cancel':
             resetStagedMove();
+            selectedSquare = null;
             VOICE.pendingChoice = null;
+            VOICE.confirm = null;
             setCommandText('❌ Selection cleared. Say piece or square.');
             showToast('Cleared / റദ്ദാക്കി', 'info');
             return;
@@ -1580,12 +1763,23 @@ function dispatchCommand(name, text) {
             showToast('📜 Move history / നീക്കങ്ങൾ', 'info'); return;
         case 'flip':
             App.isBoardFlipped = !App.isBoardFlipped;
-            document.getElementById('chess-board').classList.toggle('flipped', App.isBoardFlipped);
+            renderBoard();
+            if (selectedSquare) highlightLegalMoves(selectedSquare);
             showToast('🔄 Board flipped / ബോർഡ് തിരിച്ചു', 'info'); return;
         case 'castle': handleCastle(text); return;
+        case 'switchML':
+            setRecognitionMode('ml-IN');
+            showToast('🇮🇳 Malayalam Voice Active (ml-IN)', 'info');
+            speakML('മലയാളം തിരഞ്ഞെടുത്തു', 'Malayalam selected');
+            return;
+        case 'switchEN':
+            setRecognitionMode('en-IN');
+            showToast('🇬🇧 English Voice Active (en-IN)', 'info');
+            speakML('ഇംഗ്ലീഷ് തിരഞ്ഞെടുത്തു', 'English selected');
+            return;
         case 'newGame':
             closeAllModals();
-            App.gameMode = 'bot'; App.playerColor = 'w';
+            App.gameMode = 'bot'; App.playerColor = 'w'; App.isBoardFlipped = false;
             document.getElementById('white-name').textContent = 'You / നിങ്ങൾ';
             document.getElementById('white-subtitle').textContent = 'Player';
             document.getElementById('black-name').textContent = 'Bot / ബോട്ട്';
@@ -1595,7 +1789,7 @@ function dispatchCommand(name, text) {
             speakML('പുതിയ കളി ആരംഭിച്ചു. നിങ്ങളുടെ ഊഴം.', 'New game started. Your turn.');
             return;
         case 'friendGame':
-            App.gameMode = 'friend'; App.playerColor = 'w';
+            App.gameMode = 'friend'; App.playerColor = 'w'; App.isBoardFlipped = false;
             document.getElementById('white-name').textContent = 'Player 1';
             document.getElementById('white-subtitle').textContent = 'White / വെള്ള';
             document.getElementById('black-name').textContent = 'Player 2';
@@ -1606,22 +1800,25 @@ function dispatchCommand(name, text) {
             return;
         case 'easy':
             App.botDepth = 2;
+            syncDifficultyUI(2);
             showToast('🟢 Easy mode / എളുപ്പം', 'info');
             speakML('എളുപ്പം മോഡ് സെറ്റ് ചെയ്തു', 'Easy mode set.');
             document.getElementById('black-subtitle').textContent = 'Beginner / തുടക്കക്കാരൻ'; return;
         case 'medium':
             App.botDepth = 4;
+            syncDifficultyUI(4);
             showToast('🟡 Medium mode / ഇടത്തരം', 'info');
             speakML('ഇടത്തരം മോഡ് സെറ്റ് ചെയ്തു', 'Medium mode set.');
             document.getElementById('black-subtitle').textContent = 'Intermediate / ഇടത്തരം'; return;
         case 'hard':
             App.botDepth = 6;
+            syncDifficultyUI(6);
             showToast('🔴 Hard mode / കഠിനം', 'info');
             speakML('കഠിനം മോഡ് സെറ്റ് ചെയ്തു', 'Hard mode set.');
             document.getElementById('black-subtitle').textContent = 'Expert / വിദഗ്ധൻ'; return;
         case 'stopListening':
             speakML('മൈക്ക് ഓഫ് ചെയ്യുന്നു', 'Microphone stopping.');
-            setTimeout(() => stopListening(), 1500); return;
+            setTimeout(() => stopListening(), 900); return;
         case 'startListening':
             startListening();
             speakML('കേൾക്കുന്നു', 'Listening started');
@@ -1644,6 +1841,12 @@ function dispatchCommand(name, text) {
     }
 }
 
+function syncDifficultyUI(depth) {
+    document.querySelectorAll('#difficulty-selector .diff-option').forEach(b => {
+        b.classList.toggle('selected', parseInt(b.dataset.depth, 10) === depth);
+    });
+}
+
 function handleCastle(text) {
     const wantQ = matchCommand(text, ML_COMMANDS.castleQueen);
     const wantK = matchCommand(text, ML_COMMANDS.castleKing);
@@ -1653,7 +1856,7 @@ function handleCastle(text) {
     const q = legal.find(m => m.flags.includes('q'));
     let pick = wantQ ? q : wantK ? k : null;
     if (!pick && !wantQ && !wantK) {
-        if (k && q) { showChoice([k, q]); return; }
+        if (k && q) { showChoice([k, q], text); return; }
         pick = k || q;
     }
     if (pick) { tryMove(pick.from, pick.to); return; }
@@ -1665,7 +1868,7 @@ function closeAllModals() {
     document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
 }
 
-// ---------- 8.5 recogniser lifecycle ----------
+// ---------- 8.5 recogniser lifecycle (single active session + interim fast-path) ----------
 function collectAlts(res) {
     const out = [];
     for (let j = 0; j < res.length; j++) {
@@ -1675,22 +1878,87 @@ function collectAlts(res) {
     return out;
 }
 
-
-// Android Chrome (continuous mode) re-sends everything said so far in every
-// result ("e2 e4 e7 e5 ..."). Remove the part we already handled.
-function stripAccumulated(alts, previousFinal = '') {
+// Android Chrome (continuous mode) occasionally re-sends earlier final text as a prefix.
+// Only strip when previous final was a multi-word/long phrase said recently, so "e4" never breaks "e4 e5".
+function stripAccumulated(alts, previousFinal = '', lastFinalAt = 0) {
     const prev = previousFinal;
-    if (!prev) return alts;
+    if (!prev || prev.length < 4 || Date.now() - lastFinalAt > 6000) return alts;
     return alts.map(a => {
         const low = a.text.toLowerCase();
-        if (low.length > prev.length && low.startsWith(prev)) return { text: a.text.slice(prev.length).trim() || a.text, conf: a.conf, raw: a.text };
+        if (low.length > prev.length + 1 && low.startsWith(prev + ' ')) {
+            const rest = a.text.slice(prev.length).trim();
+            if (rest) return { text: rest, conf: a.conf, raw: a.text };
+        }
         return { text: a.text, conf: a.conf, raw: a.text };
     });
+}
+
+function stripExecutedPrefix(alts, prefixNorm) {
+    if (!prefixNorm) return alts;
+    return alts.map(a => {
+        const n = normText(a.text).trim();
+        if (n === prefixNorm) return { text: '', conf: a.conf, raw: a.text };
+        if (n.startsWith(prefixNorm + ' ')) {
+            const rest = n.slice(prefixNorm.length).trim();
+            return { text: rest, conf: a.conf, raw: a.text };
+        }
+        return a;
+    }).filter(a => a.text);
 }
 
 function restartRecognition() {
     if (!App.isListening || App.isIntroPlaying) return;
     startRecognitionSessions();
+}
+
+function scheduleInterimFastPath(session, idx, alts, language) {
+    const out = interpretUtterance(alts);
+    const staged = App.stagedMove || {};
+    let delay = 0;
+
+    if (out.kind === 'confirm-yes' || out.kind === 'confirm-no' || (out.kind === 'promotion' && out.piece)) {
+        delay = 180;
+    } else if (out.kind === 'command' && ['undo', 'cancel', 'close', 'hint', 'castle'].includes(out.name)) {
+        delay = 220;
+    } else if (out.kind === 'move' && out.certain && App.confirmMode === 'fast') {
+        if (!out.single || staged.from) {
+            // Complete 2-square move ("e2 e4"), piece+square ("knight f3"), or staged target ("f3")
+            delay = staged.from ? 280 : 210;
+        } else if (App.chess && !App.chess.get(out.to)) {
+            // Single empty square like "e4" (cannot be a from-square) -> wait slightly longer
+            delay = 420;
+        }
+    }
+
+    if (!delay) {
+        clearTimeout(VOICE.stableTimer);
+        VOICE.stableKey = '';
+        return;
+    }
+
+    const key = idx + ':' + normText(alts[0].text);
+    if (VOICE.stableKey === key) return;
+    clearTimeout(VOICE.stableTimer);
+    VOICE.stableKey = key;
+
+    VOICE.stableTimer = setTimeout(() => {
+        VOICE.stableKey = '';
+        if (session.handled.has(idx) || session.interimDone.has(idx)) return;
+        const fresh = interpretUtterance(alts);
+        const stillValid =
+            fresh.kind === 'confirm-yes' || fresh.kind === 'confirm-no' ||
+            (fresh.kind === 'promotion' && fresh.piece) ||
+            (fresh.kind === 'command' && ['undo', 'cancel', 'close', 'hint', 'castle'].includes(fresh.name)) ||
+            (fresh.kind === 'move' && fresh.certain && App.confirmMode === 'fast');
+        if (!stillValid) return;
+
+        const normHeard = normText(alts[0].text).trim();
+        const moveKey = fresh.kind === 'move' ? (fresh.from + fresh.to) : fresh.kind === 'command' ? fresh.name : '';
+        session.interimDone.set(idx, { norm: normHeard, moveKey, kind: fresh.kind, wordCount: normHeard.split(/\s+/).filter(Boolean).length });
+        console.debug('[voice:' + language + '] interim-fast', alts, fresh);
+        diagLog(alts, fresh, false, language);
+        applyOutcome(fresh, alts, true);
+    }, delay);
 }
 
 function initVoice() {
@@ -1702,16 +1970,23 @@ function initVoice() {
         return;
     }
 
-    App.voiceLang = 'auto';
-    VOICE.auto = true;
-    VOICE.lang = 'ml-IN';
+    const savedLang = App.voiceLang || 'auto';
+    if (savedLang === 'auto') {
+        VOICE.auto = true;
+        VOICE.lang = 'ml-IN';
+    } else {
+        VOICE.auto = false;
+        VOICE.lang = savedLang;
+    }
     App.recognitions = {};
     App.recognition = null;
     App.recognitionRunning = false;
 
     const handleResult = (language, event) => {
-        if (App.isIntroPlaying || TTS.speaking) return;
-        VOICE.restartDelay = 60;
+        if (App.isIntroPlaying) return;
+        // Ignore events from a session that is no longer the active language
+        if (language !== VOICE.lang) return;
+        VOICE.restartDelay = 50;
         VOICE.lastResultAt = Date.now();
         const session = App.recognitions[language];
         if (!session) return;
@@ -1719,33 +1994,61 @@ function initVoice() {
         for (let i = event.resultIndex; i < event.results.length; i++) {
             if (session.handled.has(i)) continue;
             const res = event.results[i];
-            const alts = stripAccumulated(collectAlts(res), session.prevFinal);
+            let alts = stripAccumulated(collectAlts(res), session.prevFinal, session.lastFinalAt);
             if (!alts.length) continue;
             DIAG.counts.result++;
 
             if (res.isFinal) {
+                clearTimeout(VOICE.stableTimer);
+                VOICE.stableKey = '';
                 session.handled.add(i);
                 session.prevFinal = (alts[0].raw || alts[0].text).toLowerCase();
-                // Same words just executed (Android re-emits results)? ignore.
-                const finalKey = normText(alts[0].text);
-                if (finalKey === VOICE.lastKey && Date.now() - VOICE.lastAt < 1200) { restoreBanner(); continue; }
-                if (session.lastFinalKey === finalKey && Date.now() - session.lastFinalAt < 1200) continue;
+
+                // If interim fast-path already executed this result index, suppress re-scored duplicates
+                // (e.g. interim "ഇ 2 ഇ 4" re-scored as final "ഇ രണ്ട് ഇ നാല്"), while allowing genuine
+                // appended trailing commands in the same utterance.
+                const doneInfo = session.interimDone.get(i);
+                if (doneInfo) {
+                    alts = stripExecutedPrefix(alts, doneInfo.norm);
+                    if (!alts.length) continue;
+                    const finalWordCount = normText(alts[0].text).trim().split(/\s+/).filter(Boolean).length;
+                    if (finalWordCount <= doneInfo.wordCount + 1) {
+                        continue;
+                    }
+                }
+
+                const finalKey = normText(alts[0].text).trim();
+                if (finalKey === VOICE.lastKey && Date.now() - VOICE.lastAt < 400) { restoreBanner(); continue; }
+                if (session.lastFinalKey === finalKey && Date.now() - session.lastFinalAt < 400) continue;
                 session.lastFinalKey = finalKey;
                 session.lastFinalAt = Date.now();
+
                 setCommandText('🎤 "' + alts[0].text + '"');
                 const out = interpretUtterance(alts);
                 console.debug('[voice:' + language + '] final', alts, out);
                 diagLog(alts, out, true, language);
                 applyOutcome(out, alts, true);
             } else {
-                setCommandText('🎤 ' + alts[0].text, true);
+                const doneInfo = session.interimDone.get(i);
+                const previewAlts = doneInfo ? stripExecutedPrefix(alts, doneInfo.norm) : alts;
+                if (!previewAlts.length) continue;
+                setCommandText('🎤 ' + previewAlts[0].text, true);
+                if (!doneInfo) scheduleInterimFastPath(session, i, previewAlts, language);
             }
         }
     };
 
     const createRecognition = language => {
         const recognition = new SpeechRecognition();
-        const session = { recognition, language, handled: new Set(), prevFinal: '', running: false, failed: false, unsupported: false, lastFinalKey: '', lastFinalAt: 0 };
+        const session = {
+            recognition, language,
+            handled: new Set(),
+            interimDone: new Map(),
+            prevFinal: '',
+            running: false, failed: false, unsupported: false,
+            lastFinalKey: '', lastFinalAt: 0,
+            restartTimer: null
+        };
         recognition.lang = language;
         recognition.continuous = true;
         recognition.interimResults = true;
@@ -1758,6 +2061,7 @@ function initVoice() {
             DIAG.counts.start++;
             session.prevFinal = '';
             session.handled.clear();
+            session.interimDone.clear();
             session.running = true;
             session.failed = false;
             App.recognitionRunning = Object.values(App.recognitions).some(s => s.running);
@@ -1766,8 +2070,12 @@ function initVoice() {
         recognition.onend = () => {
             DIAG.counts.end++;
             session.running = false;
+            clearTimeout(VOICE.stableTimer);
+            VOICE.stableKey = '';
             App.recognitionRunning = Object.values(App.recognitions).some(s => s.running);
             if (!App.isListening) { updateMicUI(false); return; }
+            // Only restart if this session is the currently selected active language
+            if (language !== VOICE.lang) return;
             recoverRecognitionIfNeeded();
             clearTimeout(session.restartTimer);
             session.restartTimer = setTimeout(restartRecognition, VOICE.restartDelay);
@@ -1785,6 +2093,12 @@ function initVoice() {
                     showToast('Neither Malayalam nor English speech recognition is supported by this browser.', 'error');
                     App.isListening = false;
                     updateMicUI(false);
+                } else if (VOICE.auto) {
+                    const fallback = Object.values(App.recognitions).find(s => !s.unsupported);
+                    if (fallback) {
+                        VOICE.lang = fallback.language;
+                        showToast('Switched voice recognition to ' + fallback.language, 'info');
+                    }
                 }
             } else if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
                 session.failed = true;
@@ -1811,35 +2125,50 @@ function initVoice() {
 
     createRecognition('ml-IN');
     createRecognition('en-IN');
-    App.recognition = App.recognitions['ml-IN'].recognition;
-    document.getElementById('mic-button').addEventListener('click', toggleListening);
-    startListening();
+    App.recognition = App.recognitions[VOICE.lang].recognition;
+    document.getElementById('mic-button').addEventListener('click', () => {
+        if (skipIntroductionIfPlaying()) return;
+        toggleListening();
+    });
 }
 
 function startRecognitionSessions() {
-    const languages = VOICE.auto ? ['ml-IN', 'en-IN'] : [VOICE.lang];
-    for (const language of languages) {
-        const session = App.recognitions && App.recognitions[language];
-        if (!session || session.running || session.unsupported) continue;
+    // Only ever start ONE active recognition session so browsers never abort it
+    const activeLang = VOICE.lang || 'ml-IN';
+    let session = App.recognitions && App.recognitions[activeLang];
+    if ((!session || session.unsupported) && VOICE.auto) {
+        session = Object.values(App.recognitions || {}).find(s => !s.unsupported);
+        if (session) VOICE.lang = session.language;
+    }
+    if (!session || session.unsupported) return;
+
+    // Stop any other session that might still be winding down
+    for (const s of Object.values(App.recognitions || {})) {
+        if (s !== session && s.running) {
+            s.running = false;
+            try { s.recognition.stop(); } catch (e) { }
+        }
+    }
+    if (!session.running) {
         try { session.recognition.start(); } catch (e) { /* already starting */ }
     }
-    App.recognitionRunning = languages.some(language => App.recognitions[language] && App.recognitions[language].running);
+    App.recognition = session.recognition;
+    App.recognitionRunning = Object.values(App.recognitions).some(s => s.running);
 }
 
 function recoverRecognitionIfNeeded() {
-    const sessions = Object.values(App.recognitions || {});
-    if (!App.isListening || !VOICE.auto || !sessions.length || sessions.some(session => session.running)) return;
-    const supportedSessions = sessions.filter(session => !session.unsupported);
-    if (!supportedSessions.length) return;
-    if (supportedSessions.some(session => !session.failed)) return;
-    supportedSessions.forEach(session => { session.failed = false; });
-    VOICE.restartDelay = Math.max(VOICE.restartDelay, 1500);
-    showToast('Voice recognition reconnecting for Malayalam and English…', 'warning');
-    startRecognitionSessions();
+    const session = App.recognitions && App.recognitions[VOICE.lang];
+    if (!App.isListening || !session || session.running) return;
+    if (session.failed) {
+        session.failed = false;
+        VOICE.restartDelay = Math.max(VOICE.restartDelay, 1200);
+    }
 }
 
 function stopRecognitionSessions() {
     clearTimeout(VOICE.restartTimer);
+    clearTimeout(VOICE.stableTimer);
+    VOICE.stableKey = '';
     for (const session of Object.values(App.recognitions || {})) {
         clearTimeout(session.restartTimer);
         session.running = false;
@@ -1855,7 +2184,7 @@ function diagLog(alts, out, isFinal, language = VOICE.lang) {
     const d = out ? (out.kind === 'move' ? `MOVE ${out.from}${out.to}` : out.kind === 'command' ? `CMD ${out.name}` :
         out.kind === 'select' ? `SELECT ${out.sq}` : out.kind === 'piece' ? `PIECE ${out.piece}` :
         out.kind === 'choose' ? 'ASK ' + out.options.map(o => o.from + o.to).join('/') : out.kind.toUpperCase()) : '-';
-    DIAG.rows.unshift(`${isFinal ? 'FINAL' : 'interim'} [${language}] → ${d}\n   ` +
+    DIAG.rows.unshift(`${isFinal ? 'FINAL' : 'FAST '} [${language}] → ${d}\n   ` +
         alts.map(a => `"${a.text}" (${a.conf.toFixed(2)})`).join(' | '));
     DIAG.rows.length = Math.min(DIAG.rows.length, 25);
     diagRender();
@@ -1866,7 +2195,7 @@ function diagRender() {
     const c = DIAG.counts;
     DIAG.box.textContent =
         `page: ${location.protocol}//${location.host || '(file)'}\n` +
-        `lang: ${VOICE.auto ? 'ml-IN + en-IN (Auto)' : VOICE.lang}  listening: ${App.isListening}  running: ${App.recognitionRunning}\n` +
+        `lang: ${VOICE.auto ? 'Auto (' + VOICE.lang + ')' : VOICE.lang}  speed: ${App.confirmMode}  listening: ${App.isListening}  running: ${App.recognitionRunning}\n` +
         `mic events → start:${c.start} audio:${c.audio} sound:${c.sound} speech:${c.speech} result:${c.result} nomatch:${c.nomatch} end:${c.end}\n` +
         `last error: ${DIAG.err}\n` +
         `------------------------------\n` + (DIAG.rows.join('\n') || 'Speak a move… nothing heard yet');
@@ -1910,10 +2239,8 @@ function startListening() {
         return;
     }
     App.isListening = true;
-    const languages = VOICE.auto ? ['ml-IN', 'en-IN'] : [VOICE.lang];
-    languages.forEach(language => {
-        if (App.recognitions[language]) App.recognitions[language].failed = false;
-    });
+    const session = App.recognitions[VOICE.lang];
+    if (session) session.failed = false;
     startRecognitionSessions();
     updateMicUI(true);
 }
@@ -1930,8 +2257,9 @@ function updateMicUI(listening) {
     const waveform = document.getElementById('voice-waveform');
 
     if (listening) {
+        const tag = VOICE.lang === 'en-IN' ? 'EN' : 'ML';
         micBtn.classList.add('listening');
-        micStatus.textContent = 'Listening...';
+        micStatus.textContent = VOICE.auto ? `Listening (Auto: ${tag})` : `Listening (${tag})`;
         micStatus.classList.add('active');
         waveform.classList.add('active');
     } else {
@@ -2018,11 +2346,15 @@ function speakML(mlText, enText, onEndCallback) {
     window.speechSynthesis.cancel();
     TTS.speaking = false;
 
-    // If voices haven't loaded yet, retry after a short delay
+    // If voices haven't loaded yet, retry briefly (up to 3 times) so intro never hangs
     if (!TTS.ready) {
-        setTimeout(() => speakML(mlText, enText, onEndCallback), 300);
-        return;
+        speakML._retries = (speakML._retries || 0) + 1;
+        if (speakML._retries <= 3) {
+            setTimeout(() => speakML(mlText, enText, onEndCallback), 200);
+            return;
+        }
     }
+    speakML._retries = 0;
 
     let textToSpeak;
     let voice;
@@ -2044,21 +2376,33 @@ function speakML(mlText, enText, onEndCallback) {
         utterance.voice = voice;
         utterance.lang = voice.lang;
     }
-    utterance.rate = 0.95;
+    utterance.rate = 1.05;
     utterance.pitch = 1;
     utterance.volume = 1;
 
-    TTS.speaking = true;
-    utterance.onend = () => {
-        TTS.speaking = false;
-        if (onEndCallback) onEndCallback();
-    };
-    utterance.onerror = () => {
+    let done = false;
+    let watchdog = null;
+    const finish = () => {
+        if (done) return;
+        done = true;
+        clearTimeout(watchdog);
         TTS.speaking = false;
         if (onEndCallback) onEndCallback();
     };
 
-    window.speechSynthesis.speak(utterance);
+    // Guard against Chrome autoplay blocking or hung speechSynthesis never firing onend
+    const maxMs = Math.min(9000, Math.max(2500, textToSpeak.length * 90));
+    watchdog = setTimeout(finish, maxMs);
+
+    TTS.speaking = true;
+    utterance.onend = finish;
+    utterance.onerror = finish;
+
+    try {
+        window.speechSynthesis.speak(utterance);
+    } catch (e) {
+        finish();
+    }
 }
 
 
@@ -2072,6 +2416,7 @@ function handleUndo() {
     clearTimeout(App.botTimer);                 // bot reply not played yet? cancel it
     VOICE.pendingChoice = null;
     VOICE.confirm = null;
+    selectedSquare = null;
     const hist = App.chess.history().length;
     if (hist === 0) {
         setCommandText('↩ പിൻവലിക്കാൻ നീക്കങ്ങളില്ല — Nothing to undo');
@@ -2088,8 +2433,11 @@ function handleUndo() {
     showThinking(false);
 
     recalculateCaptured();
-    App.lastMoveFrom = null;
-    App.lastMoveTo = null;
+    const remaining = App.chess.history({ verbose: true });
+    const prev = remaining[remaining.length - 1];
+    App.lastMoveFrom = prev ? prev.from : null;
+    App.lastMoveTo = prev ? prev.to : null;
+    App.moveCount = remaining.length;
 
     renderBoard();
     updateStatusPanel();
@@ -2103,14 +2451,21 @@ function handleUndo() {
     if (App.soundEnabled) speakML('നീക്കം പിൻവലിച്ചു', 'Move undone');
 
     if (App.gameMode === 'bot' && !App.chess.game_over() && App.chess.turn() !== App.playerColor) {
-        App.botTimer = setTimeout(() => botMove(), 500);
+        App.botTimer = setTimeout(() => botMove(), 350);
     }
 }
 
 function handleResign() {
+    stopTimer();
+    clearTimeout(App.botTimer);
+    App.isBotThinking = false;
+    showThinking(false);
+    VOICE.pendingChoice = null;
+    VOICE.confirm = null;
     resetStagedMove();
-    const winner = App.chess.turn() === 'w' ? 'Black' : 'White';
-    const winnerML = App.chess.turn() === 'w' ? 'കറുപ്പ്' : 'വെള്ള';
+    const loserColor = App.gameMode === 'bot' ? App.playerColor : App.chess.turn();
+    const winner = loserColor === 'w' ? 'Black' : 'White';
+    const winnerML = loserColor === 'w' ? 'കറുപ്പ്' : 'വെള്ള';
     showGameOverModal(`${winnerML} വിജയിച്ചു!`, `${winner} Wins by Resignation`, '🏳');
     if (App.soundEnabled) speakML(`കീഴടങ്ങി. ${winnerML} വിജയിച്ചു`, `Resigned. ${winner} wins.`);
 }
@@ -2249,6 +2604,7 @@ function initUI() {
 
         App.playerColor = color;
         App.gameMode = 'bot';
+        App.isBoardFlipped = (color === 'b');
 
         // Set player names
         const playerName = App.playerColor === 'w' ? 'white' : 'black';
@@ -2266,7 +2622,7 @@ function initUI() {
 
         // If player is black, bot moves first
         if (App.playerColor === 'b') {
-            setTimeout(() => botMove(), 500);
+            App.botTimer = setTimeout(() => botMove(), 350);
         }
 
         showToast('കളി ആരംഭിച്ചു! — Game started!', 'success');
@@ -2277,6 +2633,7 @@ function initUI() {
     document.getElementById('start-friend-game').addEventListener('click', () => {
         App.gameMode = 'friend';
         App.playerColor = 'w';
+        App.isBoardFlipped = false;
 
         document.getElementById('white-name').textContent = 'Player 1';
         document.getElementById('white-subtitle').textContent = 'White / വെള്ള';
@@ -2294,12 +2651,31 @@ function initUI() {
 
     // Language selector (auto | ml-IN | en-IN)
     document.querySelectorAll('#lang-selector .diff-option').forEach(btn => {
+        btn.classList.toggle('selected', btn.dataset.lang === App.voiceLang);
         btn.addEventListener('click', () => {
             document.querySelectorAll('#lang-selector .diff-option').forEach(b => b.classList.remove('selected'));
             btn.classList.add('selected');
             setRecognitionMode(btn.dataset.lang);
+            updateMicUI(App.isListening);
         });
     });
+
+    // Move Speed / Confirmation selector (fast | always)
+    document.querySelectorAll('#confirm-selector .diff-option').forEach(btn => {
+        btn.classList.toggle('selected', btn.dataset.confirm === App.confirmMode);
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#confirm-selector .diff-option').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            App.confirmMode = btn.dataset.confirm;
+            try { localStorage.setItem('chess_confirm_mode', App.confirmMode); } catch (e) { }
+            showToast(App.confirmMode === 'fast' ? '⚡ Instant Voice Moves ON' : '🛡️ Always Confirm Moves ON', 'info');
+        });
+    });
+
+    const btnResetLearning = document.getElementById('btn-reset-learning');
+    if (btnResetLearning) {
+        btnResetLearning.addEventListener('click', resetVoiceLearning);
+    }
 
     // Sound selector
     document.querySelectorAll('#sound-selector .diff-option').forEach(btn => {
