@@ -853,17 +853,15 @@ function showRandomTip() {
 //    every alternative against the LEGAL moves of the current position
 //    (there are only ~20-40 of them), tolerating known sound-alikes
 //    (b/d/e/c/g, a/h, 2/3, 7/8 ...) and asking when two moves tie.
-//  * Each utterance is acted on exactly once (no interim/final repeats).
+//  * Only final recognition results can trigger an action; interim text is preview-only.
 //  * "Not understood" is silent (no beep) so nothing blocks the next word.
-//  * Auto mode listens with ml-IN and en-IN sessions at the same time.
+//  * Auto mode defaults to Malayalam; a fixed language can be selected in Settings.
 // ============================================================
 
 const VOICE = {
     lang: 'ml-IN',          // language currently used by the recogniser
-    auto: true,             // auto-switch ml-IN <-> en-IN after repeated misses
+    auto: true,             // default voice mode uses ml-IN
     handled: new Set(),     // result indexes already acted on in this session
-    stableTimer: null,
-    stableText: '',
     failStreak: 0,
     restartTimer: null,
     restartDelay: 60,
@@ -1279,19 +1277,37 @@ function interpretUtterance(alts) {
     const c0 = detectCommand(alts[0].text);
     if (c0) return { kind: 'command', name: c0, text: alts[0].text };
 
-    const parses = alts.map((a, i) => ({ w: altWeight(a, i), p: parseMoveSpeech(a.text) }));
+    const parses = alts.map((a, i) => ({
+        w: altWeight(a, i),
+        p: parseMoveSpeech(a.text),
+        primary: i === 0,
+        confidence: a.conf
+    }));
     const agg = new Map(), sel = new Map();
     let pieceOnly = null;
 
-    for (const { w, p } of parses) {
+    for (const { w, p, primary, confidence } of parses) {
         const g = genCandidates(p, legal, staged);
         for (const c of g.moves) {
             const key = c.m.from + c.m.to;
             let s = c.score * w;
             if (pc && Date.now() < pc.until && pc.options.some(o => o.from + o.to === key)) s *= 1.3;
             const e = agg.get(key);
-            if (!e) agg.set(key, { from: c.m.from, to: c.m.to, piece: c.m.piece, score: s, support: 1, fuzzy: c.fuzzy });
-            else { e.score = Math.max(e.score, s); e.support++; e.fuzzy = e.fuzzy && c.fuzzy; }
+            if (!e) agg.set(key, {
+                from: c.m.from, to: c.m.to, piece: c.m.piece, score: s, support: 1,
+                fuzzy: c.fuzzy, primary, primaryFuzzy: primary ? c.fuzzy : true,
+                confidence: primary ? confidence : 0
+            });
+            else {
+                e.score = Math.max(e.score, s);
+                e.support++;
+                e.fuzzy = e.fuzzy && c.fuzzy;
+                if (primary) {
+                    e.primary = true;
+                    e.primaryFuzzy = c.fuzzy;
+                    e.confidence = confidence;
+                }
+            }
         }
         for (const s of g.selects) {
             const e = sel.get(s.sq);
@@ -1317,18 +1333,17 @@ function interpretUtterance(alts) {
         // Anything involving a sound-alike guess needs a clearer lead.
         const need = (best.fuzzy || (second && second.fuzzy)) ? 1.35 : 1.05;
         if (!second || best.score >= second.score * need) {
-            return { kind: 'move', ...best, certain: !best.fuzzy && best.score >= 0.7, single: parses[0].p.slots.length === 1 };
+            return {
+                kind: 'move',
+                ...best,
+                certain: best.primary && best.confidence >= 0.75 && !best.primaryFuzzy && best.score >= 0.7,
+                single: parses[0].p.slots.length === 1
+            };
         }
         return { kind: 'choose', options: list.filter(e => e.score >= best.score * 0.5).slice(0, 3) };
     }
     if (bestSel) return { kind: 'select', sq: bestSel.sq, piece: bestSel.piece };
     if (pieceOnly) return { kind: 'piece', piece: pieceOnly.v };
-
-    // Commands heard only in lower-ranked alternatives
-    for (let i = 1; i < alts.length; i++) {
-        const c = detectCommand(alts[i].text);
-        if (c) return { kind: 'command', name: c, text: alts[i].text };
-    }
 
     // Clear-but-illegal move (reported explicitly, not as "not understood")
     const p0 = parses[0].p;
@@ -1363,6 +1378,7 @@ function showChoice(options, heard) {
 }
 
 function applyOutcome(out, alts, isFinal) {
+    if (!isFinal) return;
     const heard = alts[0].text;
 
     // While our own voice is talking, only accept things that clearly parse
@@ -1499,7 +1515,7 @@ function noteMiss(heard) {
 }
 
 function switchRecognitionLang() {
-    // Auto mode listens in both languages; it no longer swaps one language for the other.
+    // Auto mode uses the Malayalam recognizer; users can select English in Settings.
     setRecognitionMode('auto');
 }
 
@@ -1688,8 +1704,6 @@ function initVoice() {
             DIAG.counts.result++;
 
             if (res.isFinal) {
-                clearTimeout(VOICE.stableTimer);
-                VOICE.stableText = '';
                 session.handled.add(i);
                 session.prevFinal = (alts[0].raw || alts[0].text).toLowerCase();
                 // Same words just executed (Android re-emits results)? ignore.
@@ -1705,7 +1719,6 @@ function initVoice() {
                 applyOutcome(out, alts, true);
             } else {
                 setCommandText('🎤 ' + alts[0].text, true);
-                scheduleInterim(language + ':' + i, alts);
             }
         }
     };
@@ -1734,7 +1747,6 @@ function initVoice() {
             DIAG.counts.end++;
             session.running = false;
             App.recognitionRunning = Object.values(App.recognitions).some(s => s.running);
-            clearTimeout(VOICE.stableTimer);
             if (!App.isListening) { updateMicUI(false); return; }
             recoverRecognitionIfNeeded();
             clearTimeout(session.restartTimer);
@@ -1807,33 +1819,6 @@ function stopRecognitionSessions() {
     }
     App.recognitionRunning = false;
 }
-
-// Interim results: act only on a COMPLETE, literal, legal move that has
-// stayed unchanged for a moment (so half-spoken words are never executed).
-function scheduleInterim(i, alts) {
-    const out = interpretUtterance(alts);
-    const quick = (out.kind === 'move' && out.certain) || out.kind === 'confirm-yes' || out.kind === 'confirm-no' ||
-        (out.kind === 'command' && ['undo', 'hint', 'help', 'cancel', 'close', 'resign', 'newGame'].includes(out.name));
-    if (!quick) {
-        clearTimeout(VOICE.stableTimer);
-        VOICE.stableText = '';
-        return;
-    }
-    const key = alts[0].text;
-    if (VOICE.stableText === key) return;           // already waiting on this exact text
-    clearTimeout(VOICE.stableTimer);
-    VOICE.stableText = key;
-    VOICE.stableTimer = setTimeout(() => {
-        if (VOICE.handled.has(i)) return;
-        VOICE.handled.add(i);
-        VOICE.stableText = '';
-        const fresh = interpretUtterance(alts);     // state may have changed
-        console.debug('[voice] interim', alts, fresh);
-        diagLog(alts, fresh, false);
-        applyOutcome(fresh, alts, false);
-    }, out.kind === 'move' && out.single ? 450 : 260);
-}
-
 
 // ---------- 8.6 live diagnostics (tap the 🐞 button, bottom-left) ----------
 const DIAG = { rows: [], err: '-', counts: { audio: 0, sound: 0, speech: 0, result: 0, nomatch: 0, start: 0, end: 0 }, panel: null, box: null };

@@ -39,8 +39,8 @@ Traditional chess requires fine motor skills to physically move pieces or drag t
 | Feature | Description |
 | :--- | :--- |
 | 🎙️ **100% Hands-Free Play** | Automatically starts listening on page load; screen wake-lock prevents display sleep during matches. |
-| ⚡ **Zero-Latency Execution** | Fast-path interim speech execution executes valid moves in `<50ms` with subtle audio feedback and zero blocking delays. |
-| 🔀 **Acoustic Disambiguation** | Smart chess-context resolver automatically distinguishes acoustically ambiguous sounds (e.g. **'B'** vs **'D'**, rank **'1'** variations). |
+| 🛡️ **Safer Voice Moves** | Interim transcripts are preview-only; uncertain or low-confidence moves require a spoken confirmation before the board changes. |
+| 🔀 **Acoustic Disambiguation** | Legal-move matching resolves clear readings and asks for confirmation when sound-alikes remain ambiguous. |
 | 🤖 **Multi-Level AI Engine** | Minimax algorithm with Alpha-Beta pruning supporting **Beginner** (Easy), **Intermediate** (Medium), and **Expert** (Hard) bots. |
 | 🎓 **Blunder & Tactical Coach** | Evaluates material swings and notifies players with visual alerts if a valuable piece is left undefended. |
 | 📜 **Custom Voice Introduction** | Players or caregivers can write and save personalized spoken welcome messages via the built-in Settings panel. |
@@ -102,13 +102,16 @@ Players can speak moves in multiple natural formats:
 
 ## 🎯 How Voice Accuracy Works
 
-- **Legality-constrained matching** – every speech alternative from the browser is matched against the *legal moves of the current position* (usually 20–40), not parsed as free text. A noisy transcript that maps to exactly one legal move is executed; low recogniser confidence alone never causes a "not understood".
-- **Sound-alike tolerance** – letters that sound alike (**B/C/D/E/G**, **A/H**) are tried as fallbacks *only if* the literal reading is illegal. If two moves are equally plausible the game asks *"Which one? 1) e2→e4 2) d2→d4"* – say **"ഒന്ന്"** or **"രണ്ട്"**.
-- **One utterance = one action** – interim and final speech results can no longer fire the same move twice.
+- **Final results only** – interim transcripts are displayed as previews and never execute moves or commands. The app waits for the browser to finalize an utterance.
+- **Legality-constrained matching** – move candidates are checked against the *legal moves of the current position* (usually 20–40), not accepted as arbitrary board changes.
+- **Confirmation for uncertain moves** – sound-alike readings, lower-ranked alternatives, and moves without a usable confidence score are shown for spoken confirmation. If multiple moves are similarly plausible, the game asks *"Which one? 1) e2→e4 2) d2→d4"* – say **"ഒന്ന്"** or **"രണ്ട്"**.
+- **One utterance = one action** – duplicate final results are suppressed so a single recognition event cannot repeat a move.
 - **Silent misses** – an unrecognised phrase shows a message but plays **no error beep**, so the next command is never delayed.
-- **🌐 Auto language** – Settings → Voice Language → *Auto* switches between Malayalam (`ml-IN`) and English (`en-IN`) if one keeps failing. Pick a fixed language to disable switching.
+- **Language selection** – Auto currently uses Malayalam (`ml-IN`); choose English (`en-IN`) in Settings for English speech.
 - **Whole-word command matching** – English commands match whole words only, so "knight" can never trigger "no/cancel".
 - **Malayalam spelling variants** – chillu letters, final *u/virama* (ഒന്ന് / ഒന്നു / ഒന്ന), case suffixes (-ൽ, -ലേക്ക്, -യെ) and joined words (ഇരണ്ട്) are normalised.
+
+The browser's Web Speech API performs the acoustic recognition; this application does not train that browser model. Recognition quality still depends on browser support, microphone, noise, speaker, and accent, so no speech recognizer can guarantee zero misses or false transcripts. Recordings can be used to evaluate changes, but only collect or share them with the speakers' informed consent.
 
 ## 🧠 Chess Engine & Coach
 
