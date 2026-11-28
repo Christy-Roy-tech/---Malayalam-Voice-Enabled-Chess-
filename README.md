@@ -39,7 +39,7 @@ Traditional chess requires fine motor skills to physically move pieces or drag t
 | Feature | Description |
 | :--- | :--- |
 | 🎙️ **100% Hands-Free Play** | Automatically starts listening on page load; screen wake-lock prevents display sleep during matches. |
-| 🛡️ **Safer Voice Moves** | Interim transcripts are preview-only; uncertain or low-confidence moves require a spoken confirmation before the board changes. |
+| 🛡️ **Safer Voice Moves** | Interim transcripts are preview-only; Auto mode asks for confirmation before moving and prompts if its Malayalam and English recognisers disagree. |
 | 🔀 **Acoustic Disambiguation** | Legal-move matching resolves clear readings and asks for confirmation when sound-alikes remain ambiguous. |
 | 🤖 **Multi-Level AI Engine** | Minimax algorithm with Alpha-Beta pruning supporting **Beginner** (Easy), **Intermediate** (Medium), and **Expert** (Hard) bots. |
 | 🎓 **Blunder & Tactical Coach** | Evaluates material swings and notifies players with visual alerts if a valuable piece is left undefended. |
@@ -90,7 +90,7 @@ Players can speak moves in multiple natural formats:
 | **`"വേണ്ട"`** / **`"ക്യാൻസൽ"`** | Cancel | Cancels active piece/square selection |
 | **`"പുതിയ കളി"`** / `"New Game"` | New Game | Starts a new AI Bot match |
 | **`"സുഹൃത്ത്"`** / `"Friend"` | Friend Game | Starts local 2-player pass-and-play match |
-| **`"പിൻവലിക്കുക"`** / `"Undo"` | Undo | Reverts last move |
+| **`"പിൻവലിക്കുക"`** / `"പിന്നിലോട്ട്"` / `"Undo"` / `"Back"` | Undo | Reverts last move |
 | **`"സൂചന"`** / `"Hint"` | Hint | Evaluates and highlights the best tactical move |
 | **`"കീഴടങ്ങുക"`** / `"Resign"` | Resign | Resigns the match |
 | **`"കാസ്‌ലിംഗ്"`** / `"Castle"` | Castle | Executes King or Queen side castling |
@@ -104,10 +104,10 @@ Players can speak moves in multiple natural formats:
 
 - **Final results only** – interim transcripts are displayed as previews and never execute moves or commands. The app waits for the browser to finalize an utterance.
 - **Legality-constrained matching** – move candidates are checked against the *legal moves of the current position* (usually 20–40), not accepted as arbitrary board changes.
-- **Confirmation for uncertain moves** – sound-alike readings, lower-ranked alternatives, and moves without a usable confidence score are shown for spoken confirmation. If multiple moves are similarly plausible, the game asks *"Which one? 1) e2→e4 2) d2→d4"* – say **"ഒന്ന്"** or **"രണ്ട്"**.
+- **Confirmation instead of guessing** – Auto mode asks you to confirm a move before playing it; sound-alike readings, lower-ranked alternatives, and moves without a usable confidence score also require confirmation in fixed-language mode. If Malayalam and English recognisers disagree, choose the correct move.
 - **One utterance = one action** – duplicate final results are suppressed so a single recognition event cannot repeat a move.
 - **Silent misses** – an unrecognised phrase shows a message but plays **no error beep**, so the next command is never delayed.
-- **Language selection** – Auto currently uses Malayalam (`ml-IN`); choose English (`en-IN`) in Settings for English speech.
+- **Both languages in Auto** – Malayalam (`ml-IN`) and Indian English (`en-IN`) recognisers listen together by default. Settings can still lock recognition to one language.
 - **Whole-word command matching** – English commands match whole words only, so "knight" can never trigger "no/cancel".
 - **Malayalam spelling variants** – chillu letters, final *u/virama* (ഒന്ന് / ഒന്നു / ഒന്ന), case suffixes (-ൽ, -ലേക്ക്, -യെ) and joined words (ഇരണ്ട്) are normalised.
 

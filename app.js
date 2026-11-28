@@ -111,7 +111,7 @@ const ML_COMMANDS = {
     castleKing: ['കിങ് സൈഡ്', 'രാജാവിന്റെ ഭാഗം', 'kingside', 'short castle', 'ഷോർട്ട്'],
     castleQueen: ['ക്വീൻ സൈഡ്', 'മന്ത്രിയുടെ ഭാഗം', 'queenside', 'long castle', 'ലോങ്'],
     // Voice modal & navigation commands
-    close: ['ക്ലോസ്', 'അടയ്ക്കുക', 'അടക്ക്', 'ബാക്ക്', 'മടങ്ങുക', 'വേണ്ട', 'എക്സിറ്റ്', 'close', 'back', 'exit', 'തുടങ്ങുക', 'തുടരുക', 'കളിക്കാം', 'കളി', 'hide'],
+    close: ['ക്ലോസ്', 'അടയ്ക്കുക', 'അടക്ക്', 'ബാക്ക്', 'മടങ്ങുക', 'വേണ്ട', 'എക്സിറ്റ്', 'close', 'exit', 'തുടങ്ങുക', 'തുടരുക', 'കളിക്കാം', 'കളി', 'hide'],
     confirm: ['ശരി', 'ശരിയാണ്', 'യെസ്', 'ഓകെ', 'ok', 'okay', 'yes', 'proceed', 'മാറ്റൂ', 'ചെയ്യ്', 'തീർച്ചയായും', 'ശരിയായി', 'നീക്കൂ', 'move', 'done', 'go', 'ശരി തന്നെ'],
     cancel: ['വേണ്ട', 'ക്യാൻസൽ', 'cancel', 'no', 'മാറ്റുക', 'റദ്ദാക്കുക', 'വേണ്ടതില്ല', 'നോ', 'തെറ്റാണ്', 'റോങ്', 'wrong', 'അല്ല'],
     // Difficulty
@@ -855,12 +855,12 @@ function showRandomTip() {
 //    (b/d/e/c/g, a/h, 2/3, 7/8 ...) and asking when two moves tie.
 //  * Only final recognition results can trigger an action; interim text is preview-only.
 //  * "Not understood" is silent (no beep) so nothing blocks the next word.
-//  * Auto mode defaults to Malayalam; a fixed language can be selected in Settings.
+//  * Auto mode runs Malayalam and English recognisers; uncertain moves need confirmation.
 // ============================================================
 
 const VOICE = {
     lang: 'ml-IN',          // language currently used by the recogniser
-    auto: true,             // default voice mode uses ml-IN
+    auto: true,             // listen with both ml-IN and en-IN
     handled: new Set(),     // result indexes already acted on in this session
     failStreak: 0,
     restartTimer: null,
@@ -873,7 +873,7 @@ const VOICE = {
 
 // ---------- extra vocabulary (merged into the original dictionaries) ----------
 ML_COMMANDS.castle.push('കാസ്ലിംഗ്', 'കാസ്റ്റ്ലിംഗ്', 'കാസ്റ്റിൽ', 'കാസിൽ', 'കോട്ട കെട്ട', 'കാസ്ലിങ്');
-ML_COMMANDS.undo.push('പിൻവലി', 'പിന്‍വലി', 'അണ്ടു', 'take back');
+ML_COMMANDS.undo.push('പിൻവലി', 'പിന്‍വലി', 'അണ്ടു', 'പിന്നിലോട്ട്', 'പിന്നോട്ട്', 'pinnilott', 'pinnilottu', 'take back');
 ML_COMMANDS.resign.push('കീഴടങ്ങ', 'give up');
 ML_COMMANDS.help.push('ഹെൽപ്പ്', 'സഹായം');
 ML_COMMANDS.settings.push('സെറ്റിംഗ്', 'സെറ്റിങ്', 'സെറ്റിങ്സ്', 'ക്രമീകരണ', 'setting');
@@ -1391,6 +1391,9 @@ function applyOutcome(out, alts, isFinal) {
     switch (out.kind) {
         case 'command':
             VOICE.failStreak = 0;
+            if (VOICE.auto && VOICE.lastCommand === out.name && Date.now() - VOICE.lastCommandAt < 1500) return;
+            VOICE.lastCommand = out.name;
+            VOICE.lastCommandAt = Date.now();
             markDone(heard);
             dispatchCommand(out.name, out.text);
             return;
@@ -1412,8 +1415,20 @@ function applyOutcome(out, alts, isFinal) {
         case 'move':
             if (!playerCanMove()) return;
             VOICE.failStreak = 0;
+            if (VOICE.auto && VOICE.pendingChoice && Date.now() < VOICE.pendingChoice.until && !out.fromChoice) return;
+            if (VOICE.auto && VOICE.confirm && Date.now() < VOICE.confirm.until) {
+                const current = VOICE.confirm;
+                if (current.from === out.from && current.to === out.to) return;
+                VOICE.confirm = null;
+                showChoice([
+                    { from: current.from, to: current.to, piece: current.piece },
+                    { from: out.from, to: out.to, piece: out.piece }
+                ], heard);
+                setCommandText('🌐 Malayalam and English heard different moves. Choose the correct move, then confirm it.');
+                return;
+            }
             // Not 100% sure what was said -> show the move and ask, instead of guessing
-            if (!out.certain) {
+            if (VOICE.auto || !out.certain) {
                 VOICE.pendingChoice = null;
                 VOICE.confirm = { from: out.from, to: out.to, piece: out.piece, heard, until: Date.now() + 7000 };
                 clearHighlights();
@@ -1421,6 +1436,8 @@ function applyOutcome(out, alts, isFinal) {
                 if (f) f.classList.add('staged-from');
                 if (t) t.classList.add('staged-to');
                 setCommandText(`🤔 ${describeOption(out)} ? — "ശരി" (yes) / "വേണ്ട" (no)`);
+                speakML(`${PIECE_NAMES_ML[out.piece]} ${out.from} ൽ നിന്ന് ${out.to} ലേക്ക് നീക്കണോ? ശരി അല്ലെങ്കിൽ വേണ്ട എന്ന് പറയൂ.`,
+                    `Move ${PIECE_NAMES_EN[out.piece]} from ${out.from} to ${out.to}? Say yes or no.`);
                 playSelectionSound();
                 return;
             }
@@ -1460,6 +1477,7 @@ function applyOutcome(out, alts, isFinal) {
             highlightLegalMoves(out.sq);
             App.stagedMove = { piece: out.piece, from: out.sq, to: null, awaitingConfirmation: false, moveObj: null };
             setCommandText(`📍 ${PIECE_NAMES_EN[out.piece]} (${out.sq}) selected. Say target square.`);
+            speakML(`${PIECE_NAMES_ML[out.piece]} ${out.sq} ൽ തിരഞ്ഞെടുത്തു. ലക്ഷ്യ കളം പറയൂ.`, `${PIECE_NAMES_EN[out.piece]} at ${out.sq} selected. Say the destination square.`);
             playSelectionSound();
             return;
         }
@@ -1478,11 +1496,13 @@ function applyOutcome(out, alts, isFinal) {
                 highlightLegalMoves(froms[0]);
                 App.stagedMove = { piece: out.piece, from: froms[0], to: null, awaitingConfirmation: false, moveObj: null };
                 setCommandText(`📍 ${nameEN} (${froms[0]}) selected. Say target square.`);
+                speakML(`${PIECE_NAMES_ML[out.piece]} ${froms[0]} ൽ തിരഞ്ഞെടുത്തു. ലക്ഷ്യ കളം പറയൂ.`, `${nameEN} at ${froms[0]} selected. Say the destination square.`);
             } else {
                 clearHighlights();
                 froms.forEach(sq => { const el = document.getElementById('sq-' + sq); if (el) el.classList.add('candidate-piece'); });
                 App.stagedMove = { piece: out.piece, from: null, to: null, awaitingConfirmation: false, moveObj: null };
-                setCommandText(`♟️ ${nameEN} selected. Say from-square (${froms.join(', ')}).`);
+                setCommandText(`♟️ ${nameEN} selected. Which one? Say its source square (${froms.join(', ')}), then its destination.`);
+                speakML(`ഏത് ${PIECE_NAMES_ML[out.piece]} ആണ് നീക്കേണ്ടത്? ആദ്യം അത് നിൽക്കുന്ന കളം പറയൂ.`, `Which ${nameEN.toLowerCase()} should move? Say its starting square first.`);
             }
             playSelectionSound();
             return;
@@ -1515,7 +1535,7 @@ function noteMiss(heard) {
 }
 
 function switchRecognitionLang() {
-    // Auto mode uses the Malayalam recognizer; users can select English in Settings.
+    // Auto mode listens in both languages; select a fixed language in Settings to use one recogniser.
     setRecognitionMode('auto');
 }
 
@@ -1690,7 +1710,7 @@ function initVoice() {
     App.recognitionRunning = false;
 
     const handleResult = (language, event) => {
-        if (App.isIntroPlaying) return;
+        if (App.isIntroPlaying || TTS.speaking) return;
         VOICE.restartDelay = 60;
         VOICE.lastResultAt = Date.now();
         const session = App.recognitions[language];
@@ -1725,7 +1745,7 @@ function initVoice() {
 
     const createRecognition = language => {
         const recognition = new SpeechRecognition();
-        const session = { recognition, language, handled: new Set(), prevFinal: '', running: false, failed: false, lastFinalKey: '', lastFinalAt: 0 };
+        const session = { recognition, language, handled: new Set(), prevFinal: '', running: false, failed: false, unsupported: false, lastFinalKey: '', lastFinalAt: 0 };
         recognition.lang = language;
         recognition.continuous = true;
         recognition.interimResults = true;
@@ -1758,7 +1778,15 @@ function initVoice() {
                 DIAG.err = language + ': ' + event.error + ' @ ' + new Date().toLocaleTimeString();
                 if (event.error !== 'language-not-supported') showToast('🎙 Speech error: ' + event.error, 'warning');
             }
-            if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+            if (event.error === 'language-not-supported') {
+                session.unsupported = true;
+                session.failed = true;
+                if (Object.values(App.recognitions).every(s => s.unsupported)) {
+                    showToast('Neither Malayalam nor English speech recognition is supported by this browser.', 'error');
+                    App.isListening = false;
+                    updateMicUI(false);
+                }
+            } else if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
                 session.failed = true;
                 session.running = false;
                 App.recognitionRunning = Object.values(App.recognitions).some(s => s.running);
@@ -1789,10 +1817,10 @@ function initVoice() {
 }
 
 function startRecognitionSessions() {
-    const languages = [VOICE.auto ? 'ml-IN' : VOICE.lang];
+    const languages = VOICE.auto ? ['ml-IN', 'en-IN'] : [VOICE.lang];
     for (const language of languages) {
         const session = App.recognitions && App.recognitions[language];
-        if (!session || session.running) continue;
+        if (!session || session.running || session.unsupported) continue;
         try { session.recognition.start(); } catch (e) { /* already starting */ }
     }
     App.recognitionRunning = languages.some(language => App.recognitions[language] && App.recognitions[language].running);
@@ -1800,13 +1828,13 @@ function startRecognitionSessions() {
 
 function recoverRecognitionIfNeeded() {
     const sessions = Object.values(App.recognitions || {});
-    if (!App.isListening || !VOICE.auto || !sessions.length || sessions.some(session => session.running) || !sessions.every(session => session.failed)) return;
-    const fallback = App.recognitions['ml-IN'] || sessions[0];
-    fallback.failed = false;
-    VOICE.auto = false;
-    VOICE.lang = fallback.language;
-    App.voiceLang = fallback.language;
-    showToast('Parallel voice mode unavailable; using ' + fallback.language, 'warning');
+    if (!App.isListening || !VOICE.auto || !sessions.length || sessions.some(session => session.running)) return;
+    const supportedSessions = sessions.filter(session => !session.unsupported);
+    if (!supportedSessions.length) return;
+    if (supportedSessions.some(session => !session.failed)) return;
+    supportedSessions.forEach(session => { session.failed = false; });
+    VOICE.restartDelay = Math.max(VOICE.restartDelay, 1500);
+    showToast('Voice recognition reconnecting for Malayalam and English…', 'warning');
     startRecognitionSessions();
 }
 
@@ -1838,7 +1866,7 @@ function diagRender() {
     const c = DIAG.counts;
     DIAG.box.textContent =
         `page: ${location.protocol}//${location.host || '(file)'}\n` +
-        `lang: ${VOICE.auto ? 'ml-IN (stable)' : VOICE.lang}  listening: ${App.isListening}  running: ${App.recognitionRunning}\n` +
+        `lang: ${VOICE.auto ? 'ml-IN + en-IN (Auto)' : VOICE.lang}  listening: ${App.isListening}  running: ${App.recognitionRunning}\n` +
         `mic events → start:${c.start} audio:${c.audio} sound:${c.sound} speech:${c.speech} result:${c.result} nomatch:${c.nomatch} end:${c.end}\n` +
         `last error: ${DIAG.err}\n` +
         `------------------------------\n` + (DIAG.rows.join('\n') || 'Speak a move… nothing heard yet');

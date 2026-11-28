@@ -92,7 +92,7 @@ If a move is illegal, the board remains unchanged and an error is reported.
     Function: handleHelp() - opens the voice guide.
 
   Undo
-    Inputs: പിൻവലിക്കുക, പിന്‍വലിക്കുക, അൺഡു, undo, back
+    Inputs: പിൻവലിക്കുക, പിന്‍വലിക്കുക, അൺഡു, പിന്നിലോട്ട്, pinnilott, undo, back
     Function: handleUndo() - undoes the last move. In bot mode it undoes the
     bot move and the player's previous move together.
 
@@ -173,9 +173,9 @@ If a move is illegal, the board remains unchanged and an error is reported.
 9. MODAL AND SELECTION COMMANDS
 -------------------------------
 
-  Close / go back
+  Close
     Inputs: ക്ലോസ്, അടയ്ക്കുക, അടക്ക്, ബാക്ക്, മടങ്ങുക, വേണ്ട, എക്സിറ്റ്,
-    close, back, exit, തുടങ്ങുക, തുടരുക, കളിക്കാം, കളി, hide
+    close, exit, തുടങ്ങുക, തുടരുക, കളിക്കാം, കളി, hide
     Function: when a modal is open, closeAllModals() closes it.
 
   Cancel / clear selection
