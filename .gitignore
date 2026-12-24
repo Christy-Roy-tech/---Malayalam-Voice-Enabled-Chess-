@@ -5,3 +5,8 @@
 # Keep the dataset documentation trackable.
 !/chess_voice_dataset/
 !/chess_voice_dataset/README.md
+
+# Python cache & model checkpoints
+__pycache__/
+*.pyc
+voice_model/checkpoints/

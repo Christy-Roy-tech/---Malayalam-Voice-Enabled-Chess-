@@ -1,0 +1,9 @@
+# Minimal deps to run the single unified Malayalam+English GPU voice server
+# (torch CUDA, fastapi, uvicorn, websockets, numpy, scipy are already installed)
+faster-whisper>=1.1.0
+
+# Optional: for LoRA fine-tuning on multi-speaker Malayalam+English chess dataset
+# transformers>=4.46.0
+# peft>=0.13.0
+# datasets>=3.0.0
+# accelerate>=1.0.0

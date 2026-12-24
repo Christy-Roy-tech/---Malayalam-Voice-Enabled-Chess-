@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="ചതുരംഗം - Malayalam Voice Controlled Chess Game for accessibility">
     <meta name="theme-color" content="#0d0a06">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11,6 +11,9 @@
     <title>ചതുരംഗം — Voice Chess</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="alternate icon" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700;900&family=MedievalSharp&family=Noto+Sans+Malayalam:wght@300;400;500;600;700&display=swap">
     <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -24,7 +27,7 @@
     </div>
 
     <!-- ==================== TOAST CONTAINER ==================== -->
-    <div id="toast-container"></div>
+    <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
     <!-- ==================== TOP BAR — Player Info ==================== -->
     <div id="top-bar">
@@ -33,9 +36,10 @@
             <div class="player-info">
                 <div class="player-name" id="black-name">Black</div>
                 <div class="player-subtitle" id="black-subtitle">Guardian of Shadow</div>
-                <div class="player-rating">
+                <div class="player-rating" title="Elo Rating">
                     <span class="crown">♛</span>
-                    <span id="black-rating">1200</span>
+                    <span id="black-rating">800</span>
+                    <span class="rating-delta" id="black-rating-delta"></span>
                 </div>
             </div>
         </div>
@@ -50,9 +54,10 @@
             <div class="player-info">
                 <div class="player-name" id="white-name">White</div>
                 <div class="player-subtitle" id="white-subtitle">Seeker of Light</div>
-                <div class="player-rating">
+                <div class="player-rating" title="Elo Rating">
                     <span class="crown">♛</span>
                     <span id="white-rating">1200</span>
+                    <span class="rating-delta" id="white-rating-delta"></span>
                 </div>
             </div>
         </div>
@@ -104,7 +109,7 @@
         <!-- CENTER — Chess Board -->
         <div id="board-container">
             <div id="board-wrapper">
-                <div id="chess-board"></div>
+                <div id="chess-board" role="grid" aria-label="Chess Board"></div>
             </div>
         </div>
 
@@ -113,10 +118,11 @@
             <div class="panel" id="voice-panel">
                 <div class="panel-title">Voice Control</div>
                 <div class="mic-container">
-                    <div class="mic-button" id="mic-button">
-                        <span class="mic-icon">🎤</span>
-                    </div>
-                    <div class="mic-status" id="mic-status">Click to Start</div>
+                    <button type="button" class="mic-button" id="mic-button" aria-label="Toggle voice recognition" aria-pressed="false">
+                        <span class="mic-icon" aria-hidden="true">🎤</span>
+                    </button>
+                    <div class="mic-status" id="mic-status" aria-live="polite">Click to Start</div>
+                    <button type="button" class="mic-lang-chip" id="mic-lang-chip" title="Switch voice mode (Auto / മലയാളം / English / Unified Local)">🌐 Auto (ML)</button>
                     <div class="voice-waveform" id="voice-waveform">
                         <div class="bar"></div>
                         <div class="bar"></div>
@@ -133,7 +139,7 @@
                 <div class="panel-title">Hints</div>
                 <div class="hint-content" id="hint-content">
                     <span class="hint-icon">📜</span>
-                    <span id="hint-text">Say "സഹായം" for commands or "സൂചന" for a hint.</span>
+                    <span id="hint-text">Say "സഹായം" / "Help" for commands, or "സൂചന" / "Hint" for a move.</span>
                 </div>
             </div>
 
@@ -147,32 +153,45 @@
                     <div class="cmd-category">
                         <div class="cmd-category-title">🧭 Navigation & Screens</div>
                         <div class="cmd-chip-grid">
-                            <div class="cmd-chip"><span class="cmd-trigger">"സഹായം"</span><span class="cmd-label">Help Guide</span></div>
-                            <div class="cmd-chip"><span class="cmd-trigger">"സെറ്റിംഗ്സ്"</span><span class="cmd-label">Settings</span></div>
-                            <div class="cmd-chip"><span class="cmd-trigger">"ഹിസ്റ്ററി"</span><span class="cmd-label">Moves List</span></div>
-                            <div class="cmd-chip"><span class="cmd-trigger">"ക്ലോസ്"</span><span class="cmd-label">Close Modal</span></div>
-                            <div class="cmd-chip"><span class="cmd-trigger">"വേണ്ട"</span><span class="cmd-label">Cancel / Clear</span></div>
+                            <button type="button" class="cmd-chip" data-cmd="menu"><span class="cmd-trigger">"മെനു"</span><span class="cmd-label">Menu</span></button>
+                            <button type="button" class="cmd-chip" data-cmd="help"><span class="cmd-trigger">"സഹായം"</span><span class="cmd-label">Help Guide</span></button>
+                            <button type="button" class="cmd-chip" data-cmd="settings"><span class="cmd-trigger">"സെറ്റിംഗ്സ്"</span><span class="cmd-label">Settings</span></button>
+                            <button type="button" class="cmd-chip" data-cmd="history"><span class="cmd-trigger">"ഹിസ്റ്ററി"</span><span class="cmd-label">Moves List</span></button>
+                            <button type="button" class="cmd-chip" data-cmd="close"><span class="cmd-trigger">"ക്ലോസ്"</span><span class="cmd-label">Close Modal</span></button>
+                            <button type="button" class="cmd-chip" data-cmd="cancel"><span class="cmd-trigger">"വേണ്ട"</span><span class="cmd-label">Cancel / Clear</span></button>
+                            <button type="button" class="cmd-chip" data-cmd="scrollDown"><span class="cmd-trigger">"താഴേക്ക്"</span><span class="cmd-label">Scroll Down</span></button>
+                            <button type="button" class="cmd-chip" data-cmd="scrollUp"><span class="cmd-trigger">"മുകളിലേക്ക്"</span><span class="cmd-label">Scroll Up</span></button>
                         </div>
                     </div>
                     <div class="cmd-category">
                         <div class="cmd-category-title">⚔️ Game Actions</div>
                         <div class="cmd-chip-grid">
-                            <div class="cmd-chip"><span class="cmd-trigger">"പുതിയ കളി"</span><span class="cmd-label">Bot Match</span></div>
-                            <div class="cmd-chip"><span class="cmd-trigger">"സുഹൃത്ത്"</span><span class="cmd-label">Friend Match</span></div>
-                            <div class="cmd-chip"><span class="cmd-trigger">"പിൻവലിക്കുക"</span><span class="cmd-label">Undo Move</span></div>
-                            <div class="cmd-chip"><span class="cmd-trigger">"സൂചന"</span><span class="cmd-label">Best Hint</span></div>
-                            <div class="cmd-chip"><span class="cmd-trigger">"കീഴടങ്ങുക"</span><span class="cmd-label">Resign</span></div>
-                            <div class="cmd-chip"><span class="cmd-trigger">"കാസ്‌ലിംഗ്"</span><span class="cmd-label">Castle</span></div>
+                            <button type="button" class="cmd-chip" data-cmd="newGame"><span class="cmd-trigger">"പുതിയ കളി"</span><span class="cmd-label">New Match</span></button>
+                            <button type="button" class="cmd-chip" data-cmd="friendGame"><span class="cmd-trigger">"സുഹൃത്ത്"</span><span class="cmd-label">Vs Friend</span></button>
+                            <button type="button" class="cmd-chip" data-cmd="playWhite"><span class="cmd-trigger">"വെള്ള കളി"</span><span class="cmd-label">Play White</span></button>
+                            <button type="button" class="cmd-chip" data-cmd="playBlack"><span class="cmd-trigger">"കറുപ്പ് കളി"</span><span class="cmd-label">Play Black</span></button>
+                            <button type="button" class="cmd-chip" data-cmd="undo"><span class="cmd-trigger">"പിൻവലിക്കുക"</span><span class="cmd-label">Undo Move</span></button>
+                            <button type="button" class="cmd-chip" data-cmd="hint"><span class="cmd-trigger">"സൂചന"</span><span class="cmd-label">Best Hint</span></button>
+                            <button type="button" class="cmd-chip" data-cmd="castle"><span class="cmd-trigger">"കോട്ട കെട്ടുക"</span><span class="cmd-label">Castle</span></button>
+                            <button type="button" class="cmd-chip" data-cmd="resign"><span class="cmd-trigger">"കീഴടങ്ങുക"</span><span class="cmd-label">Resign</span></button>
+                            <button type="button" class="cmd-chip" data-cmd="lastMoveInfo"><span class="cmd-trigger">"അവസാന നീക്കം"</span><span class="cmd-label">Last Move</span></button>
                         </div>
                     </div>
                     <div class="cmd-category">
-                        <div class="cmd-category-title">⚙️ Options & Level</div>
+                        <div class="cmd-category-title">⚙️ Voice & Options</div>
                         <div class="cmd-chip-grid">
-                            <div class="cmd-chip"><span class="cmd-trigger">"എളുപ്പം"</span><span class="cmd-label">Easy Bot</span></div>
-                            <div class="cmd-chip"><span class="cmd-trigger">"ഇടത്തരം"</span><span class="cmd-label">Medium Bot</span></div>
-                            <div class="cmd-chip"><span class="cmd-trigger">"കഠിനം"</span><span class="cmd-label">Hard Bot</span></div>
-                            <div class="cmd-chip"><span class="cmd-trigger">"തിരിക്കുക"</span><span class="cmd-label">Flip Board</span></div>
-                            <div class="cmd-chip"><span class="cmd-trigger">"മൈക്ക് ഓഫ്"</span><span class="cmd-label">Mute Mic</span></div>
+                            <button type="button" class="cmd-chip" data-cmd="switchAuto"><span class="cmd-trigger">"ഓട്ടോ"</span><span class="cmd-label">Auto Mode</span></button>
+                            <button type="button" class="cmd-chip" data-cmd="switchML"><span class="cmd-trigger">"മലയാളം"</span><span class="cmd-label">Malayalam</span></button>
+                            <button type="button" class="cmd-chip" data-cmd="switchEN"><span class="cmd-trigger">"English"</span><span class="cmd-label">English</span></button>
+                            <button type="button" class="cmd-chip" data-cmd="easy"><span class="cmd-trigger">"എളുപ്പം"</span><span class="cmd-label">Easy (800)</span></button>
+                            <button type="button" class="cmd-chip" data-cmd="medium"><span class="cmd-trigger">"ഇടത്തരം"</span><span class="cmd-label">Med (1350)</span></button>
+                            <button type="button" class="cmd-chip" data-cmd="hard"><span class="cmd-trigger">"കഠിനം"</span><span class="cmd-label">Hard (1850)</span></button>
+                            <button type="button" class="cmd-chip" data-cmd="soundToggle"><span class="cmd-trigger">"ശബ്ദം"</span><span class="cmd-label">Sound On/Off</span></button>
+                            <button type="button" class="cmd-chip" data-cmd="coachToggle"><span class="cmd-trigger">"കോച്ച്"</span><span class="cmd-label">Coach On/Off</span></button>
+                            <button type="button" class="cmd-chip" data-cmd="speedToggle"><span class="cmd-trigger">"വേഗത മോഡ്"</span><span class="cmd-label">Instant/Confirm</span></button>
+                            <button type="button" class="cmd-chip" data-cmd="flip"><span class="cmd-trigger">"തിരിക്കുക"</span><span class="cmd-label">Flip Board</span></button>
+                            <button type="button" class="cmd-chip" data-cmd="stopListening"><span class="cmd-trigger">"മൈക്ക് ഓഫ്"</span><span class="cmd-label">Sleep Mic</span></button>
+                            <button type="button" class="cmd-chip" data-cmd="startListening"><span class="cmd-trigger">"കേൾക്കുക"</span><span class="cmd-label">Wake Mic</span></button>
                         </div>
                     </div>
                 </div>
@@ -181,9 +200,9 @@
     </div>
 
     <!-- ==================== COMMAND BANNER ==================== -->
-    <div id="command-banner">
+    <div id="command-banner" aria-live="polite" aria-atomic="true">
         <div id="command-text">
-            <span class="command-prefix">⚔</span>
+            <span class="command-prefix" aria-hidden="true">⚔</span>
             <span id="command-display">Say a move to begin...</span>
         </div>
     </div>
@@ -223,10 +242,10 @@
     <!-- ==================== MODALS ==================== -->
 
     <!-- MENU MODAL -->
-    <div class="modal-overlay" id="modal-menu">
+    <div class="modal-overlay" id="modal-menu" role="dialog" aria-modal="true" aria-labelledby="modal-menu-title">
         <div class="modal">
-            <button class="modal-close" id="close-menu">✕</button>
-            <div class="modal-title">☰ Menu</div>
+            <button type="button" class="modal-close" id="close-menu" aria-label="Close Menu">✕</button>
+            <div class="modal-title" id="modal-menu-title">☰ Menu</div>
             <button class="modal-btn" id="menu-new-game">
                 <span class="btn-emoji">⚔</span>
                 <span class="btn-text">
@@ -259,26 +278,26 @@
     </div>
 
     <!-- NEW GAME MODAL -->
-    <div class="modal-overlay" id="modal-new-game">
+    <div class="modal-overlay" id="modal-new-game" role="dialog" aria-modal="true" aria-labelledby="modal-new-game-title">
         <div class="modal">
-            <button class="modal-close" id="close-new-game">✕</button>
-            <div class="modal-title">⚔ New Game</div>
+            <button type="button" class="modal-close" id="close-new-game" aria-label="Close New Game">✕</button>
+            <div class="modal-title" id="modal-new-game-title">⚔ New Game</div>
 
             <div class="modal-section">Difficulty / ബുദ്ധിമുട്ട്</div>
             <div class="difficulty-selector" id="difficulty-selector">
-                <button class="diff-option selected" data-depth="2">
+                <button type="button" class="diff-option selected" data-depth="2">
                     <span class="diff-icon">🟢</span>
-                    <span class="diff-label">Easy</span>
+                    <span class="diff-label">Easy (800)</span>
                     <span class="diff-label-ml">തുടക്കം</span>
                 </button>
-                <button class="diff-option" data-depth="4">
+                <button type="button" class="diff-option" data-depth="3">
                     <span class="diff-icon">🟡</span>
-                    <span class="diff-label">Medium</span>
+                    <span class="diff-label">Medium (1350)</span>
                     <span class="diff-label-ml">ഇടത്തരം</span>
                 </button>
-                <button class="diff-option" data-depth="6">
+                <button type="button" class="diff-option" data-depth="4">
                     <span class="diff-icon">🔴</span>
-                    <span class="diff-label">Hard</span>
+                    <span class="diff-label">Hard (1850)</span>
                     <span class="diff-label-ml">കഠിനം</span>
                 </button>
             </div>
@@ -297,10 +316,10 @@
     </div>
 
     <!-- FRIEND GAME MODAL -->
-    <div class="modal-overlay" id="modal-friend-game">
+    <div class="modal-overlay" id="modal-friend-game" role="dialog" aria-modal="true" aria-labelledby="modal-friend-title">
         <div class="modal">
-            <button class="modal-close" id="close-friend-game">✕</button>
-            <div class="modal-title">👥 Play with Friend</div>
+            <button type="button" class="modal-close" id="close-friend-game" aria-label="Close Friend Game">✕</button>
+            <div class="modal-title" id="modal-friend-title">👥 Play with Friend</div>
             <p
                 style="text-align:center; color: var(--text-light-secondary); font-size: 0.85rem; margin-bottom: 16px; font-family: 'Noto Sans Malayalam', sans-serif;">
                 രണ്ട് പേർക്കും ശബ്ദം ഉപയോഗിച്ച് കളിക്കാം<br>
@@ -314,10 +333,10 @@
     </div>
 
     <!-- GUIDE MODAL -->
-    <div class="modal-overlay" id="modal-guide">
+    <div class="modal-overlay" id="modal-guide" role="dialog" aria-modal="true" aria-labelledby="modal-guide-title">
         <div class="modal">
-            <button class="modal-close" id="close-guide">✕</button>
-            <div class="modal-title">📖 Voice Guide</div>
+            <button type="button" class="modal-close" id="close-guide" aria-label="Close Guide">✕</button>
+            <div class="modal-title" id="modal-guide-title">📖 Voice Guide</div>
 
             <div class="modal-section">Quick Moves / വേഗത്തിലുള്ള നീക്കങ്ങൾ</div>
             <ul class="command-list">
@@ -402,10 +421,10 @@
     </div>
 
     <!-- HISTORY MODAL -->
-    <div class="modal-overlay" id="modal-history">
+    <div class="modal-overlay" id="modal-history" role="dialog" aria-modal="true" aria-labelledby="modal-history-title">
         <div class="modal">
-            <button class="modal-close" id="close-history">✕</button>
-            <div class="modal-title">📜 Move History</div>
+            <button type="button" class="modal-close" id="close-history" aria-label="Close History">✕</button>
+            <div class="modal-title" id="modal-history-title">📜 Move History</div>
             <div class="move-history" id="move-history-list">
                 <p style="text-align:center; color: var(--text-light-secondary); font-size: 0.85rem;">No moves yet</p>
             </div>
@@ -413,22 +432,26 @@
     </div>
 
     <!-- SETTINGS MODAL -->
-    <div class="modal-overlay" id="modal-settings">
+    <div class="modal-overlay" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="modal-settings-title">
         <div class="modal">
-            <button class="modal-close" id="close-settings">✕</button>
-            <div class="modal-title">⚙ Settings</div>
+            <button type="button" class="modal-close" id="close-settings" aria-label="Close Settings">✕</button>
+            <div class="modal-title" id="modal-settings-title">⚙ Settings</div>
 
             <div class="modal-section">Voice Language / ഭാഷ</div>
             <div class="difficulty-selector" id="lang-selector">
-                <button class="diff-option selected" data-lang="auto">
-                    <span class="diff-icon">🌐</span>
-                    <span class="diff-label">Auto / ഓട്ടോ</span>
+                <button type="button" class="diff-option" data-lang="unified" title="Single unified ML+EN local GPU model">
+                    <span class="diff-icon">🧠</span>
+                    <span class="diff-label">Unified</span>
                 </button>
-                <button class="diff-option" data-lang="ml-IN">
+                <button type="button" class="diff-option selected" data-lang="auto">
+                    <span class="diff-icon">🌐</span>
+                    <span class="diff-label">Auto</span>
+                </button>
+                <button type="button" class="diff-option" data-lang="ml-IN">
                     <span class="diff-icon">🇮🇳</span>
                     <span class="diff-label">മലയാളം</span>
                 </button>
-                <button class="diff-option" data-lang="en-IN">
+                <button type="button" class="diff-option" data-lang="en-IN">
                     <span class="diff-icon">🇬🇧</span>
                     <span class="diff-label">English</span>
                 </button>
@@ -443,6 +466,20 @@
                 <button class="diff-option" data-sound="off">
                     <span class="diff-icon">🔇</span>
                     <span class="diff-label">Off</span>
+                </button>
+            </div>
+
+            <div class="modal-section">Voice Prompts / സംസാരം</div>
+            <div class="difficulty-selector" id="tts-selector">
+                <button class="diff-option selected" data-tts="on">
+                    <span class="diff-icon">🗣️</span>
+                    <span class="diff-label">On</span>
+                    <span class="diff-label-ml">ശബ്ദ അറിയിപ്പ്</span>
+                </button>
+                <button class="diff-option" data-tts="off">
+                    <span class="diff-icon">🤫</span>
+                    <span class="diff-label">Clicks Only</span>
+                    <span class="diff-label-ml">വേഗത / നിശ്ശബ്ദം</span>
                 </button>
             </div>
 
@@ -477,22 +514,24 @@
             <div class="modal-section">Custom Intro Voice / ആമുഖ സന്ദേശം</div>
             <div class="intro-input-group">
                 <textarea id="intro-text-input" class="intro-textarea" placeholder="Enter custom Malayalam intro speech..."></textarea>
+                <textarea id="intro-text-en-input" class="intro-textarea" style="height: 52px;" placeholder="Enter custom English fallback intro speech..."></textarea>
                 <div class="intro-btn-row">
-                    <button class="intro-action-btn" id="btn-test-intro">🔊 Test Intro</button>
-                    <button class="intro-action-btn" id="btn-save-intro">💾 Save Intro</button>
-                    <button class="intro-action-btn" id="btn-reset-intro">🔄 Default</button>
+                    <button type="button" class="intro-action-btn" id="btn-test-intro">🔊 Test Intro</button>
+                    <button type="button" class="intro-action-btn" id="btn-save-intro">💾 Save Intro</button>
+                    <button type="button" class="intro-action-btn" id="btn-reset-intro">🔄 Default</button>
                 </div>
                 <div class="intro-btn-row">
-                    <button class="intro-action-btn" id="btn-reset-learning">🧠 Reset Learned Voice</button>
+                    <button type="button" class="intro-action-btn" id="btn-reset-learning">🧠 Reset Learned Voice</button>
+                    <button type="button" class="intro-action-btn" id="btn-reset-elo">♛ Reset Elo (1200)</button>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- PROMOTION MODAL -->
-    <div class="modal-overlay" id="modal-promotion">
+    <div class="modal-overlay" id="modal-promotion" role="dialog" aria-modal="true" aria-labelledby="modal-promotion-title">
         <div class="modal">
-            <div class="modal-title">♛ Pawn Promotion</div>
+            <div class="modal-title" id="modal-promotion-title">♛ Pawn Promotion</div>
             <p
                 style="text-align:center; color: var(--text-light-secondary); font-size: 0.85rem; margin-bottom: 12px; font-family: 'Noto Sans Malayalam', sans-serif;">
                 ഏത് കരുവാക്കണം? / Choose a piece
@@ -507,13 +546,14 @@
     </div>
 
     <!-- GAME OVER MODAL -->
-    <div class="modal-overlay" id="modal-game-over">
+    <div class="modal-overlay" id="modal-game-over" role="dialog" aria-modal="true" aria-labelledby="game-over-title">
         <div class="modal">
             <div class="modal-title" id="game-over-title">Game Over</div>
             <div class="game-result">
                 <div class="result-icon" id="result-icon">♔</div>
                 <div class="result-text" id="result-text">Checkmate!</div>
                 <div class="result-detail" id="result-detail"></div>
+                <div class="result-elo" id="result-elo"></div>
             </div>
             <button class="modal-btn" id="game-over-new">
                 <span class="btn-emoji">⚔</span>

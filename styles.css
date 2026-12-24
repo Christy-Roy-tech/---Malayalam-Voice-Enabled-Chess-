@@ -3,8 +3,6 @@
    Medieval Fantasy Theme Stylesheet
    ======================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700;900&family=MedievalSharp&family=Noto+Sans+Malayalam:wght@300;400;500;600;700&display=swap');
-
 /* --- CSS Variables / Design Tokens --- */
 :root {
     /* Safe Area Insets & Dynamic Viewport */
@@ -255,11 +253,43 @@ body {
 }
 
 .player-rating {
-    font-size: 0.7rem;
+    font-size: 0.72rem;
     color: var(--gold-mid);
     display: flex;
     align-items: center;
     gap: 4px;
+    font-variant-numeric: tabular-nums;
+}
+
+.rating-delta {
+    font-size: 0.65rem;
+    font-weight: 700;
+    margin-left: 2px;
+}
+
+.rating-delta.up {
+    color: #7ee058;
+}
+
+.rating-delta.down {
+    color: #ff7058;
+}
+
+.result-elo {
+    margin-top: 8px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    font-variant-numeric: tabular-nums;
+}
+
+.result-elo .up {
+    color: #7ee058;
+}
+
+.result-elo .down {
+    color: #ff7058;
 }
 
 .player-rating .crown {
@@ -303,6 +333,8 @@ body {
     flex-direction: column;
     gap: 12px;
     flex-shrink: 0;
+    min-height: 0;
+    overflow-y: auto;
 }
 
 .panel {
@@ -348,8 +380,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    max-height: 380px;
-    overflow-y: auto;
+    flex: 1 0 auto;
 }
 
 .panel-badge-ml {
@@ -394,17 +425,27 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 3px 6px;
-    background: rgba(36, 26, 13, 0.6);
+    width: 100%;
+    padding: 5px 7px;
+    background: rgba(36, 26, 13, 0.65);
     border: 1px solid rgba(168, 136, 64, 0.25);
     border-radius: 4px;
-    font-size: 0.72rem;
-    transition: all 0.2s ease;
+    font-size: 0.74rem;
+    color: inherit;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
 }
 
-.cmd-chip:hover {
-    background: rgba(212, 160, 23, 0.18);
+.cmd-chip:hover,
+.cmd-chip:focus-visible {
+    background: rgba(212, 160, 23, 0.22);
     border-color: var(--gold-mid);
+    outline: none;
+}
+
+.cmd-chip:active {
+    transform: scale(0.98);
 }
 
 .cmd-trigger {
@@ -414,7 +455,7 @@ body {
 }
 
 .cmd-label {
-    font-size: 0.65rem;
+    font-size: 0.68rem;
     color: var(--text-light-secondary);
     font-style: italic;
 }
@@ -564,6 +605,24 @@ body {
     color: var(--gold-mid);
 }
 
+.mic-lang-chip {
+    padding: 3px 10px;
+    border-radius: 12px;
+    border: 1px solid var(--gold-dark);
+    background: rgba(212, 160, 23, 0.12);
+    color: var(--text-gold);
+    font-family: 'Noto Sans Malayalam', 'Cinzel', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.mic-lang-chip:hover {
+    border-color: var(--gold-bright);
+    background: rgba(212, 160, 23, 0.25);
+}
+
 .voice-waveform {
     display: flex;
     align-items: center;
@@ -704,9 +763,17 @@ body {
 }
 
 /* Square states */
+.square.last-move.light {
+    background: linear-gradient(var(--board-last-move), var(--board-last-move)), var(--board-light) !important;
+}
+
+.square.last-move.dark {
+    background: linear-gradient(var(--board-last-move), var(--board-last-move)), var(--board-dark) !important;
+}
+
 .square.selected {
     background: var(--board-selected) !important;
-    box-shadow: inset 0 0 20px rgba(255, 215, 0, 0.3);
+    box-shadow: inset 0 0 20px rgba(255, 215, 0, 0.45);
 }
 
 .square.legal-move::after {
@@ -728,20 +795,8 @@ body {
     pointer-events: none;
 }
 
-.square.last-move {
-    background-color: var(--board-last-move) !important;
-}
-
-.square.last-move.light {
-    background: linear-gradient(var(--board-last-move), var(--board-last-move)), var(--board-light) !important;
-}
-
-.square.last-move.dark {
-    background: linear-gradient(var(--board-last-move), var(--board-last-move)), var(--board-dark) !important;
-}
-
 .square.check {
-    background: var(--board-check) !important;
+    background: linear-gradient(var(--board-check), var(--board-check)), var(--board-dark) !important;
     animation: check-pulse 1s ease-in-out infinite;
 }
 
@@ -920,8 +975,8 @@ body {
 }
 
 .toolbar-btn .btn-label {
-    font-size: 0.55rem;
-    letter-spacing: 1px;
+    font-size: 0.62rem;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
 }
 
@@ -1339,16 +1394,19 @@ body {
    ======================================================================== */
 #toast-container {
     position: fixed;
-    top: 80px;
-    right: 16px;
+    top: calc(var(--topbar-height) + 8px);
+    left: 50%;
+    transform: translateX(-50%);
     z-index: 2000;
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 8px;
+    pointer-events: none;
 }
 
 .toast {
-    padding: 12px 20px;
+    padding: 10px 18px;
     border-radius: 8px;
     border: 1px solid var(--gold-darkest);
     background: rgba(26, 18, 8, 0.95);
@@ -1357,8 +1415,9 @@ body {
     font-family: 'Noto Sans Malayalam', sans-serif;
     font-size: 0.85rem;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-    animation: toastIn 0.3s ease;
-    max-width: 320px;
+    animation: toastIn 0.2s ease;
+    max-width: min(92vw, 420px);
+    text-align: center;
 }
 
 .toast.info { border-left: 3px solid var(--gold-mid); }
@@ -1367,17 +1426,52 @@ body {
 .toast.error { border-left: 3px solid var(--danger); }
 
 .toast.fade-out {
-    animation: toastOut 0.3s ease forwards;
+    animation: toastOut 0.25s ease forwards;
 }
 
 @keyframes toastIn {
-    from { transform: translateX(100px); opacity: 0; }
-    to { transform: translateX(0); opacity: 1; }
+    from { transform: translateY(-12px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
 }
 
 @keyframes toastOut {
-    from { transform: translateX(0); opacity: 1; }
-    to { transform: translateX(100px); opacity: 0; }
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-12px); opacity: 0; }
+}
+
+/* Diagnostics Toggle & Panel (CSS var positioned so it never overlaps bars) */
+#diag-toggle-btn {
+    position: fixed;
+    left: 8px;
+    bottom: calc(var(--toolbar-height) + var(--command-height) + 8px);
+    z-index: 99999;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--gold-mid);
+    background: rgba(26, 18, 8, 0.85);
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+    opacity: 0.85;
+}
+
+#diag-panel {
+    position: fixed;
+    left: 8px;
+    bottom: calc(var(--toolbar-height) + var(--command-height) + 48px);
+    z-index: 99999;
+    width: min(440px, 94vw);
+    max-height: 50vh;
+    overflow: auto;
+    display: none;
+    background: rgba(13, 10, 6, 0.95);
+    color: #fff5be;
+    border: 1px solid var(--gold-mid);
+    border-radius: 8px;
+    padding: 8px;
+    font: 12px/1.35 monospace;
+    white-space: pre-wrap;
 }
 
 /* ========================================================================
@@ -1747,9 +1841,9 @@ body {
 
     /* Toast Notification Phone Positioning */
     #toast-container {
-        top: calc(58px + var(--sat));
-        right: 50%;
-        transform: translateX(50%);
+        top: calc(var(--topbar-height) + 6px);
+        left: 50%;
+        transform: translateX(-50%);
         width: min(92vw, 340px);
         align-items: center;
     }
